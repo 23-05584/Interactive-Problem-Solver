@@ -1,0 +1,575 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About &amp; Pictures — Aira Mae M. Calaque | CE 3105</title>
+  <style>
+    :root {
+      --primary: #991b1b;
+      --primary-dark: #7f1d1d;
+      --charcoal: #1e242b;
+      --accent: #b91c1c;
+      --accent-soft: #fef2f2;
+      --accent-border: #fecaca;
+      --bg: #f3f4f6;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --muted: #64748b;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .site-header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--charcoal) 100%);
+      color: #ffffff;
+      padding: 26px 24px 30px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #fecaca;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      transition: color 0.15s ease;
+    }
+
+    .back-link:hover {
+      color: #ffffff;
+    }
+
+    .header-eyebrow {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fecaca;
+      margin-bottom: 6px;
+    }
+
+    .header-title {
+      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* Main Layout */
+    .page-wrap {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 20px 44px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .section-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Profile Hero */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .profile-photo {
+      width: 180px;
+      height: 180px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--charcoal) 100%);
+      border: 4px solid var(--accent-soft);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 2.6rem;
+      font-weight: 800;
+    }
+
+    .profile-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-name {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--charcoal);
+      margin-bottom: 6px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--primary);
+      border: 1px solid var(--accent-border);
+    }
+
+    .hero-bio {
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+
+    /* Details Grid */
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .detail-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .detail-item .label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .detail-item .value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      word-break: break-word;
+    }
+
+    .detail-item a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .detail-item a:hover {
+      text-decoration: underline;
+    }
+
+    /* Photo Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .gallery-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.09);
+    }
+
+    .photo-frame {
+      aspect-ratio: 4 / 3;
+      position: relative;
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-placeholder {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      padding: 16px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .photo-placeholder code {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: var(--primary);
+      font-size: 0.78rem;
+    }
+
+    .gallery-caption {
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Quick Problem Links */
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--charcoal);
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      color: #ffffff;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 1000;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 900px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+    }
+
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 78vh;
+      border-radius: 10px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-caption {
+      color: #f8fafc;
+      font-size: 0.95rem;
+      margin-top: 12px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 1.3rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .footer-bar {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 18px 20px 26px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    @media (max-width: 680px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+      }
+
+      .badge-row {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="back-link">&larr; Back to Homepage</a>
+      <div class="header-eyebrow">Student Profile &amp; Photo Gallery</div>
+      <h1 class="header-title">Aira Mae M. Calaque</h1>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <!-- PROFILE INTRO -->
+    <section class="card">
+      <div class="hero-grid">
+        <div class="profile-photo">
+          <img
+            src="images/profile.jpg"
+            alt="Portrait of Aira Mae M. Calaque"
+            onerror="this.remove(); this.parentElement.textContent='AC';"
+          />
+        </div>
+
+        <div>
+          <h2 class="hero-name">Aira Mae M. Calaque</h2>
+          <div class="badge-row">
+            <span class="pill">BS Civil Engineering</span>
+            <span class="pill">CE 3105</span>
+            <span class="pill">SR-Code: 23-05584</span>
+          </div>
+          <p class="hero-bio">
+            Civil Engineering student at Batangas State University &ndash; The National Engineering University.
+            Replace this short line with your own bio, interests, or a note about your CE 410 Hydraulics portfolio.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDENT DETAILS -->
+    <section class="card">
+      <div class="section-label">My Details</div>
+      <div class="details-grid">
+        <div class="detail-item">
+          <div class="label">Full Name</div>
+          <div class="value">Aira Mae M. Calaque</div>
+        </div>
+        <div class="detail-item">
+          <div class="label">SR-Code</div>
+          <div class="value">23-05584</div>
+        </div>
+        <div class="detail-item">
+          <div class="label">Program</div>
+          <div class="value">Bachelor of Science in Civil Engineering (BSCE)</div>
+        </div>
+        <div class="detail-item">
+          <div class="label">Section</div>
+          <div class="value">CE 3105</div>
+        </div>
+        <div class="detail-item">
+          <div class="label">Course</div>
+          <div class="value">CE 410 &ndash; Hydraulics</div>
+        </div>
+        <div class="detail-item">
+          <div class="label">Instructor</div>
+          <div class="value">Engr. John Michael Dagohoy</div>
+        </div>
+        <div class="detail-item">
+          <div class="label">University</div>
+          <div class="value">Batangas State University &ndash; The National Engineering University</div>
+        </div>
+        <div class="detail-item">
+          <div class="label">Institutional Email</div>
+          <div class="value"><a href="mailto:23-05584@g.batstate-u.edu.ph">23-05584@g.batstate-u.edu.ph</a></div>
+        </div>
+        <!-- Optional: uncomment to show class codename
+        <div class="detail-item">
+          <div class="label">Codename</div>
+          <div class="value">lime</div>
+        </div>
+        -->
+      </div>
+    </section>
+
+    <!-- PHOTO GALLERY -->
+    <section class="card">
+      <div class="section-label">Pictures</div>
+      <div class="gallery-grid">
+        <div class="gallery-card" onclick="openLightbox(this)">
+          <div class="photo-frame">
+            <img src="images/photo-1.jpg" alt="Photo 1" onerror="showPlaceholder(this)" />
+            <div class="photo-placeholder">
+              <strong>Add Picture 1</strong>
+              <span>Save as <code>images/photo-1.jpg</code></span>
+            </div>
+          </div>
+          <div class="gallery-caption">Caption for Photo 1</div>
+        </div>
+
+        <div class="gallery-card" onclick="openLightbox(this)">
+          <div class="photo-frame">
+            <img src="images/photo-2.jpg" alt="Photo 2" onerror="showPlaceholder(this)" />
+            <div class="photo-placeholder">
+              <strong>Add Picture 2</strong>
+              <span>Save as <code>images/photo-2.jpg</code></span>
+            </div>
+          </div>
+          <div class="gallery-caption">Caption for Photo 2</div>
+        </div>
+
+        <div class="gallery-card" onclick="openLightbox(this)">
+          <div class="photo-frame">
+            <img src="images/photo-3.jpg" alt="Photo 3" onerror="showPlaceholder(this)" />
+            <div class="photo-placeholder">
+              <strong>Add Picture 3</strong>
+              <span>Save as <code>images/photo-3.jpg</code></span>
+            </div>
+          </div>
+          <div class="gallery-caption">Caption for Photo 3</div>
+        </div>
+
+        <div class="gallery-card" onclick="openLightbox(this)">
+          <div class="photo-frame">
+            <img src="images/photo-4.jpg" alt="Photo 4" onerror="showPlaceholder(this)" />
+            <div class="photo-placeholder">
+              <strong>Add Picture 4</strong>
+              <span>Save as <code>images/photo-4.jpg</code></span>
+            </div>
+          </div>
+          <div class="gallery-caption">Caption for Photo 4</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK NAVIGATION TO PROBLEMS -->
+    <section class="card">
+      <div class="section-label">Jump to Interactive Problems</div>
+      <div class="quick-links">
+        <a href="index.html" class="btn btn-primary">&larr; Homepage</a>
+        <a href="3105-principles-of-hydraulics-p28-calaque.html" class="btn">Problem 28: U-Tube</a>
+        <a href="3105-rotating-vessels-p29-calaque.html" class="btn">Problem 29: Rotating Cylinder</a>
+        <a href="3105-multiple-reservoir-p30-calaque.html" class="btn">Problem 30: Multi-Reservoir</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged photo view" onclick="if (event.target === this) closeLightbox();">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" type="button" aria-label="Close image preview" onclick="closeLightbox()">&times;</button>
+      <img id="lightbox-img" src="" alt="" />
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="footer-bar">
+    CE 3105 &ndash; Hydraulics (CE 410) &bull; Aira Mae M. Calaque (23-05584)
+  </footer>
+
+  <script>
+    function showPlaceholder(img) {
+      img.style.display = "none";
+      const ph = img.nextElementSibling;
+      if (ph) ph.style.display = "flex";
+    }
+
+    function openLightbox(card) {
+      const img = card.querySelector("img");
+      if (!img || img.style.display === "none" || !img.complete || img.naturalWidth === 0) {
+        return;
+      }
+      const caption = card.querySelector(".gallery-caption");
+      document.getElementById("lightbox-img").src = img.src;
+      document.getElementById("lightbox-img").alt = img.alt;
+      document.getElementById("lightbox-caption").textContent = caption ? caption.textContent : "";
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+  </script>
+</body>
+</html>
