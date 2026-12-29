@@ -1,5 +1,5 @@
 <html lang="en">
-  <head>
+<head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PROBLEM 30: Multi-Reservoir Pipe Network (Problem 7-64)</title>
@@ -37,6 +37,95 @@
       color: var(--text);
       line-height: 1.55;
       min-height: 100vh;
+    }
+
+    /* Sticky Top Navigation Bar */
+    .nav-bar {
+      background: #1e242b;
+      border-bottom: 3px solid #991b1b;
+      padding: 10px 16px;
+      font-size: 0.85rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #cbd5e1;
+    }
+    .nav-link {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      transition: background 0.15s;
+    }
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fecaca;
+    }
+    .nav-sep {
+      color: #64748b;
+    }
+    .nav-current {
+      color: #fca5a5;
+      font-weight: 800;
+    }
+    .nav-right {
+      display: flex;
+      gap: 8px;
+    }
+    .nav-btn {
+      background: #991b1b;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.15s;
+    }
+    .nav-btn:hover {
+      background: #7f1d1d;
+    }
+    .nav-btn.secondary {
+      background: #334155;
+    }
+    .nav-btn.secondary:hover {
+      background: #475569;
+    }
+
+    /* Bottom Navigation Box */
+    .bottom-nav-box {
+      margin-top: 24px;
+      padding: 18px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
     }
 
     /* Top Header Banner */
@@ -837,17 +926,31 @@
   </style>
 </head>
 <body>
+
+  <!-- Sticky Top Navigation Bar -->
+  <nav class="nav-bar">
+    <div class="nav-container">
+      <div class="nav-left">
+        <a href="index.html" class="nav-link">&larr; Home</a>
+        <span class="nav-sep">/</span>
+        <a href="index.html#hydraulics" class="nav-link">📂 Hydraulics Folder</a>
+        <span class="nav-sep">/</span>
+        <span class="nav-current">Problem 30</span>
+      </div>
+      <div class="nav-right">
+        <a href="3105-rotating-vessels-p29-calaque.html" class="nav-btn secondary">&larr; Previous (Problem 29)</a>
+        <a href="index.html#hydraulics" class="nav-btn secondary">📂 Folder</a>
+        <a href="3105-principles-of-hydraulics-p28-calaque.html" class="nav-btn">Next (Problem 28) &rarr;</a>
+      </div>
+    </div>
+  </nav>
+
   <!-- Header Banner -->
   <header class="site-header">
     <div class="header-inner">
       <div class="header-eyebrow">CE 3105 - HYDRAULICS &bull; INTERACTIVE PROBLEM SOLVER</div>
       <h1 class="header-title">PROBLEM 30: Multi-Reservoir Pipe Network (Prob. 7-64)</h1>
     </div>
-  </header>
-  <header>
-    <a href="index.html" class="back-link">← Back to Homepage</a>
-    <h1>Your Solver Title</h1>
-    <!-- keep the rest of your existing header content here -->
   </header>
 
   <main class="page-wrap">
@@ -1188,6 +1291,15 @@
             <p><strong>Textbook Step-Rounded Reference:</strong> Rounding intermediate values to 2&ndash;3 decimals gives h<sub>f1</sub> = 4.23 m, Elev. E&prime; = 84.23 m, h<sub>f2</sub> = 5.77 m, Q<sub>2</sub> = 0.268 m&sup3;/s, Q<sub>3</sub> = 0.247 m&sup3;/s, h<sub>f3</sub> = 7.37 m, Elev. F&prime; = 91.60 m, h<sub>f5</sub> = 1.60 m, Q<sub>5</sub> = 0.199 m&sup3;/s, Q<sub>4</sub> = 0.446 m&sup3;/s, h<sub>f4</sub> = 8.01 m, and <strong>Elev. C = 99.61 m</strong> (~0.08% difference purely from rounding intermediate Q<sub>3</sub>).</p>
             <p><strong>Textbook Print Errata Noted:</strong> In the printed solution, the vertical arrow between F&prime; and D is mislabeled <em>h<sub>f3</sub></em> instead of <em>h<sub>f5</sub></em>, and the h<sub>f5</sub> equation prints <em>Q<sub>3</sub>&sup2; / &ldquo;Flow in pipe 3&rdquo;</em> instead of <em>Q<sub>5</sub>&sup2; / &ldquo;Flow in pipe 5&rdquo;</em> (the numerical math itself correctly uses L<sub>5</sub> = 300 m to solve Q<sub>5</sub>). This solver labels all pipes and head losses accurately.</p>
           </div>
+        </div>
+      </div>
+
+      <!-- Bottom Navigation Bar -->
+      <div class="section-block">
+        <div class="bottom-nav-box">
+          <a href="3105-rotating-vessels-p29-calaque.html" class="nav-btn secondary">&larr; Back to Problem 29</a>
+          <a href="index.html#hydraulics" class="nav-btn secondary">📂 Back to Hydraulics Folder</a>
+          <a href="3105-principles-of-hydraulics-p28-calaque.html" class="nav-btn">Proceed to Problem 28 &rarr;</a>
         </div>
       </div>
     </section>
