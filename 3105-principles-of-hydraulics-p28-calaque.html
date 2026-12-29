@@ -42,6 +42,105 @@
       min-height: 100vh;
     }
 
+    /* Sticky Navigation Bar */
+    .nav-bar {
+      background: #1e242b;
+      border-bottom: 3px solid #991b1b;
+      padding: 10px 16px;
+      font-size: 0.85rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #cbd5e1;
+    }
+
+    .nav-link {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      transition: background 0.15s;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fecaca;
+    }
+
+    .nav-sep {
+      color: #64748b;
+    }
+
+    .nav-current {
+      color: #fca5a5;
+      font-weight: 800;
+    }
+
+    .nav-right {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      background: #991b1b;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.15s;
+    }
+
+    .nav-btn:hover {
+      background: #7f1d1d;
+    }
+
+    .nav-btn.secondary {
+      background: #334155;
+    }
+
+    .nav-btn.secondary:hover {
+      background: #475569;
+    }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav-box {
+      margin-top: 24px;
+      padding: 16px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
     /* Top Header Banner (Consolas Engineering Monospace) */
     .site-header {
       font-family: "Consolas", "Courier New", ui-monospace, monospace;
@@ -675,17 +774,31 @@
   </style>
 </head>
 <body>
+
+  <!-- Top Sticky Navigation Bar -->
+  <nav class="nav-bar">
+    <div class="nav-container">
+      <div class="nav-left">
+        <a href="index.html" class="nav-link">&larr; Home</a>
+        <span class="nav-sep">/</span>
+        <a href="index.html#hydraulics" class="nav-link">📂 Hydraulics Folder</a>
+        <span class="nav-sep">/</span>
+        <span class="nav-current">Problem 28</span>
+      </div>
+      <div class="nav-right">
+        <a href="3105-multiple-reservoir-p30-calaque.html" class="nav-btn secondary">&larr; Prev (Problem 30)</a>
+        <a href="index.html#hydraulics" class="nav-btn secondary">📂 Folder</a>
+        <a href="3105-rotating-vessels-p29-calaque.html" class="nav-btn">Next (Problem 29) &rarr;</a>
+      </div>
+    </div>
+  </nav>
+
   <!-- Header Banner -->
   <header class="site-header">
     <div class="header-inner">
       <div class="header-eyebrow">CE 3105 - HYDRAULICS &bull; INTERACTIVE PROBLEM SOLVER</div>
       <h1 class="header-title">PROBLEM 28: Ultimate Heights in a U-Tube</h1>
     </div>
-  </header>
-  <header>
-    <a href="index.html" class="back-link">← Back to Homepage</a>
-    <h1>Your Solver Title</h1>
-    <!-- keep the rest of your existing header content here -->
   </header>
 
   <main class="page-wrap">
@@ -815,7 +928,7 @@
           </div>
 
           <button type="button" class="btn-reset" id="p1-reset-btn">
-            Reset to Default Values (Problem 28)
+            Reset to Default Values (Problem 1)
           </button>
 
           <div class="error-box" id="p1-error" role="alert" aria-live="polite"></div>
@@ -1151,6 +1264,15 @@
           <div class="rounding-note" id="p1-rounding-note">
             <strong>Precision note:</strong> This solver retains full floating-point precision through every step (giving h<sub>R</sub> = 267.17 mm and h<sub>L</sub> = 125.62 mm at default inputs). If you round intermediate values to <em>h</em> = 152.8 mm and <em>R</em> = 11.24 mm by hand, you obtain <em>x</em> = 114.38 mm, <strong>h<sub>R</sub> = 267.18 mm</strong>, and <strong>h<sub>L</sub> = 125.62 mm</strong>. Gage pressure at datum 2&ndash;2 uses &gamma;<sub>w</sub> = 9,810 N/m&sup3;.
           </div>
+        </div>
+      </div>
+
+      <!-- Bottom Navigation Controls -->
+      <div class="section-block">
+        <div class="bottom-nav-box">
+          <a href="index.html" class="nav-btn secondary">&larr; Back to Home Page</a>
+          <a href="index.html#hydraulics" class="nav-btn secondary">📂 Back to Hydraulics Folder</a>
+          <a href="3105-rotating-vessels-p29-calaque.html" class="nav-btn">Proceed to Problem 29 &rarr;</a>
         </div>
       </div>
     </section>
