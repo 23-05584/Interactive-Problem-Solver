@@ -1,22 +1,25 @@
-<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CE 410 Hydraulics | Interactive Problem Hub — Aira Mae M. Calaque</title>
+  <title>CE 3105 Hydraulics Portfolio — Aira Mae M. Calaque</title>
   <style>
     :root {
-      --navy: #0f2942;
-      --blue: #1a5f9c;
-      --sky: #e8f2fb;
-      --accent: #0ea5e9;
-      --bg: #f4f7fb;
+      --primary: #991b1b;
+      --primary-dark: #7f1d1d;
+      --charcoal: #1e242b;
+      --accent: #b91c1c;
+      --accent-soft: #fef2f2;
+      --accent-border: #fecaca;
+      --bg: #f3f4f6;
       --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
       --text: #1e293b;
-      --muted: #526377;
-      --border: #d8e2ec;
-      --radius: 14px;
-      --shadow: 0 6px 22px rgba(15, 41, 66, 0.08);
+      --muted: #64748b;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --shadow-hover: 0 10px 26px rgba(153, 27, 27, 0.14);
     }
 
     * {
@@ -25,539 +28,392 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-    }
-
-    /* Navigation */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(15, 41, 66, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .nav-inner {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0.85rem 1.25rem;
+      line-height: 1.55;
+      min-height: 100vh;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
+      flex-direction: column;
     }
 
-    .brand {
-      color: #fff;
-      font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: 0.02em;
-      text-decoration: none;
-    }
-
-    .brand span {
-      color: #7dd3fc;
-      font-weight: 600;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 1.2rem;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a {
-      color: #e2e8f0;
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 500;
-      transition: color 0.18s ease;
-    }
-
-    .nav-links a:hover {
-      color: #7dd3fc;
-    }
-
-    /* Hero */
-    .hero {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+    /* Header Banner */
+    .site-header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--charcoal) 100%);
       color: #ffffff;
-      padding: 3.75rem 1.25rem 3.25rem;
+      padding: 36px 24px 32px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
     }
 
-    .hero-inner {
-      max-width: 1080px;
+    .header-inner {
+      max-width: 1040px;
       margin: 0 auto;
     }
 
-    .hero-badge {
-      display: inline-block;
-      padding: 0.3rem 0.8rem;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      margin-bottom: 1rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
-      line-height: 1.18;
-      margin-bottom: 0.8rem;
-    }
-
-    .hero p {
-      max-width: 680px;
-      color: #dbeafe;
-      font-size: 1.03rem;
-      margin-bottom: 1.6rem;
-    }
-
-    .cta-btn {
-      display: inline-block;
-      background: #ffffff;
-      color: var(--navy);
-      padding: 0.72rem 1.35rem;
-      border-radius: 10px;
-      text-decoration: none;
+    .header-eyebrow {
+      font-size: 0.78rem;
       font-weight: 700;
-      font-size: 0.95rem;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
-      transition: transform 0.18s ease, background 0.18s ease;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fecaca;
+      margin-bottom: 8px;
     }
 
-    .cta-btn:hover {
-      transform: translateY(-2px);
-      background: var(--sky);
+    .header-title {
+      font-size: clamp(1.65rem, 3.2vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .header-subtitle {
+      font-size: 0.98rem;
+      color: #f1f5f9;
+      max-width: 680px;
+      opacity: 0.92;
     }
 
     /* Main Container */
-    main {
-      max-width: 1080px;
+    .page-wrap {
+      width: 100%;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 2.5rem 1.25rem 3.5rem;
+      padding: 28px 20px 44px;
+      flex: 1;
     }
 
-    section {
-      margin-bottom: 2.75rem;
-    }
-
-    .section-title {
-      font-size: 1.45rem;
-      color: var(--navy);
-      margin-bottom: 0.35rem;
-    }
-
-    .section-subtitle {
-      color: var(--muted);
-      font-size: 0.96rem;
-      margin-bottom: 1.3rem;
-    }
-
-    /* About Card */
-    .about-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.75rem;
-      box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-      gap: 1.75rem;
-      align-items: start;
-    }
-
-    .profile-head {
+    .section-heading {
       display: flex;
       align-items: center;
-      gap: 1rem;
-      margin-bottom: 1rem;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 8px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
     }
 
-    .avatar {
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--blue), var(--accent));
-      color: #fff;
+    .section-heading h2 {
+      font-size: 0.85rem;
       font-weight: 800;
-      font-size: 1.3rem;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .profile-head h3 {
-      font-size: 1.25rem;
-      color: var(--navy);
-    }
-
-    .profile-head p {
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-
-    .bio {
-      font-size: 0.96rem;
-      color: var(--text);
-      margin-bottom: 1.1rem;
-    }
-
-    .course-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .pill {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--blue);
-      background: var(--sky);
-      border: 1px solid #bfdbfe;
-      padding: 0.3rem 0.65rem;
-      border-radius: 999px;
-    }
-
-    .info-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.85rem;
-    }
-
-    .info-item {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.78rem 0.9rem;
-    }
-
-    .info-label {
-      font-size: 0.72rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      color: var(--charcoal);
+    }
+
+    .section-heading span {
+      font-size: 0.82rem;
       color: var(--muted);
+    }
+
+    /* Clickable Details & Pictures Card */
+    .profile-link-card {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      margin-bottom: 32px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .profile-link-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent-border);
+      border-left-color: var(--primary-dark);
+    }
+
+    .profile-link-card:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .avatar-wrap {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--charcoal) 100%);
+      border: 3px solid var(--accent-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .profile-tag {
+      display: inline-block;
+      font-size: 0.72rem;
       font-weight: 700;
-      margin-bottom: 0.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
     }
 
-    .info-value {
+    .profile-info h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--charcoal);
+      margin-bottom: 4px;
+    }
+
+    .profile-meta {
       font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--navy);
-      word-break: break-word;
+      color: var(--muted);
     }
 
-    /* Problem Cards */
+    .profile-cta {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: background 0.2s ease;
+    }
+
+    .profile-link-card:hover .profile-cta {
+      background: var(--primary-dark);
+    }
+
+    /* Interactive Problems Grid */
     .problems-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.35rem;
+      gap: 20px;
     }
 
     .problem-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.5rem;
+      padding: 22px;
+      text-decoration: none;
+      color: inherit;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      gap: 12px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     .problem-card:hover {
       transform: translateY(-4px);
-      border-color: var(--accent);
-      box-shadow: 0 12px 26px rgba(26, 95, 156, 0.14);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent-border);
     }
 
-    .card-top {
+    .problem-card:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .problem-header-row {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 0.9rem;
-      gap: 0.5rem;
+      justify-content: space-between;
+      gap: 8px;
     }
 
-    .prob-num {
-      display: inline-block;
-      background: var(--navy);
-      color: #fff;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 0.28rem 0.65rem;
-      border-radius: 6px;
+    .problem-badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 3px 10px;
+      border-radius: 999px;
     }
 
-    .prob-topic {
-      font-size: 0.78rem;
+    .problem-topic {
+      font-size: 0.76rem;
       font-weight: 600;
-      color: var(--blue);
-      text-align: right;
+      color: var(--muted);
     }
 
     .problem-card h3 {
-      font-size: 1.15rem;
-      color: var(--navy);
-      margin-bottom: 0.55rem;
-      line-height: 1.35;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--charcoal);
+      line-height: 1.3;
     }
 
-    .problem-card p {
-      font-size: 0.92rem;
+    .problem-desc {
+      font-size: 0.9rem;
       color: var(--muted);
-      flex-grow: 1;
-      margin-bottom: 1.15rem;
+      flex: 1;
     }
 
-    .file-ref {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.74rem;
-      color: #64748b;
-      background: #f1f5f9;
-      padding: 0.3rem 0.55rem;
-      border-radius: 6px;
-      margin-bottom: 1rem;
-      word-break: break-all;
-    }
-
-    .open-link {
-      font-weight: 700;
-      font-size: 0.93rem;
-      color: var(--blue);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
-    .problem-card:hover .open-link {
-      color: var(--accent);
-    }
-
-    /* Quick Jump Bar */
-    .quick-list {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.25rem 1.5rem;
-      box-shadow: var(--shadow);
+    .problem-footer {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .quick-list p {
-      font-size: 0.93rem;
-      color: var(--muted);
-    }
-
-    .quick-btns {
-      display: flex;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-    }
-
-    .quick-btns a {
-      text-decoration: none;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
       font-size: 0.86rem;
-      font-weight: 600;
-      padding: 0.48rem 0.9rem;
-      border-radius: 8px;
-      background: var(--sky);
-      color: var(--blue);
-      border: 1px solid #bfdbfe;
-      transition: background 0.15s ease;
+      font-weight: 700;
+      color: var(--primary);
     }
 
-    .quick-btns a:hover {
-      background: #dbeafe;
+    .problem-footer .arrow {
+      transition: transform 0.2s ease;
+    }
+
+    .problem-card:hover .problem-footer .arrow {
+      transform: translateX(4px);
     }
 
     /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      background: #ffffff;
+    .footer-bar {
       text-align: center;
-      padding: 1.5rem 1.25rem;
+      font-size: 0.82rem;
       color: var(--muted);
-      font-size: 0.86rem;
+      padding: 18px 20px 26px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
     }
 
-    @media (max-width: 780px) {
-      .about-card {
-        grid-template-columns: 1fr;
+    @media (max-width: 720px) {
+      .profile-link-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
       }
 
-      .info-grid {
-        grid-template-columns: 1fr;
+      .profile-cta {
+        width: 100%;
+        justify-content: center;
       }
     }
   </style>
 </head>
 <body>
-
-  <header class="navbar">
-    <div class="nav-inner">
-      <a href="index.html" class="brand">CE 410 · Hydraulics <span>| Section CE-3105</span></a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#about">About Me</a>
-        <a href="#problems">Interactive Problems</a>
-        <a href="#quick-nav">Quick Launch</a>
-      </nav>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-eyebrow">CE 410 &bull; CE 3105 &bull; Hydraulics Interactive Portfolio</div>
+      <h1 class="header-title">Principles of Hydraulics</h1>
+      <p class="header-subtitle">
+        Interactive problem solvers and student portfolio for CE 3105 &mdash; Batangas State University, The National Engineering University.
+      </p>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="hero-inner">
-      <div class="hero-badge">First Semester · AY 2026–2027</div>
-      <h1>CE 410 Hydraulics Interactive Problem Hub</h1>
-      <p>
-        Explore three interactive Civil Engineering hydraulics solvers covering U-tube hydrostatics,
-        rotating closed cylinders, and multi-reservoir pipe networks — complete with quick links to
-        navigate seamlessly between problems and back to this home page.
-      </p>
-      <a href="#problems" class="cta-btn">Launch Interactive Problems →</a>
+  <main class="page-wrap">
+    <!-- 1. CLICKABLE LINK TO STUDENT DETAILS & PICTURES -->
+    <div class="section-heading">
+      <h2>Student Profile &amp; Gallery</h2>
+      <span>Click to view full details and pictures</span>
     </div>
-  </section>
 
-  <main>
-    <!-- About Me -->
-    <section id="about">
-      <h2 class="section-title">About Me</h2>
-      <p class="section-subtitle">Student profile and academic details for this interactive coursework portfolio.</p>
-
-      <div class="about-card">
-        <div>
-          <div class="profile-head">
-            <div class="avatar" aria-hidden="true">AC</div>
-            <div>
-              <h3>Aira Mae M. Calaque</h3>
-              <p>BS Civil Engineering — Third Year · Section CE-3105</p>
-            </div>
-          </div>
-          <p class="bio">
-            I am a third-year Civil Engineering student at Batangas State University — The National Engineering University
-            (Alangilan Campus). I built this interactive web hub to organize and demonstrate step-by-step solutions for
-            selected CE 410 (Hydraulics) problem sets in an accessible, browser-based format.
-          </p>
-          <div class="course-pills">
-            <span class="pill">CE 410 · Hydraulics</span>
-            <span class="pill">CE 407 · Structural Theory</span>
-            <span class="pill">CE 411 · Geotechnical Eng'g 1</span>
-          </div>
-        </div>
-
-        <div class="info-grid">
-          <div class="info-item">
-            <div class="info-label">SR-Code</div>
-            <div class="info-value">23-05584</div>
-          </div>
-          <div class="info-item">
-            <div class="info-label">Section</div>
-            <div class="info-value">CE-3105</div>
-          </div>
-          <div class="info-item">
-            <div class="info-label">Instructor</div>
-            <div class="info-value">John Michael Dagohoy</div>
-          </div>
-          <div class="info-item">
-            <div class="info-label">Campus</div>
-            <div class="info-value">BatStateU — Alangilan</div>
-          </div>
-          <div class="info-item" style="grid-column: 1 / -1;">
-            <div class="info-label">Institutional Email</div>
-            <div class="info-value">23-05584@g.batstate-u.edu.ph</div>
-          </div>
-        </div>
+    <a href="about.html" class="profile-link-card" aria-label="Open Aira Mae M. Calaque's student details and photo gallery">
+      <div class="avatar-wrap">
+        <img src="images/profile.jpg" alt="Aira Mae M. Calaque" onerror="this.remove(); this.parentElement.textContent='AC';" />
       </div>
-    </section>
 
-    <!-- Interactive Problems -->
-    <section id="problems">
-      <h2 class="section-title">Interactive Hydraulics Problems</h2>
-      <p class="section-subtitle">Select any card below to open its interactive solver page.</p>
-
-      <div class="problems-grid">
-        <!-- Problem 28 -->
-        <a href="3105-principles-of-hydraulics-p28-calaque.html" class="problem-card">
-          <div class="card-top">
-            <span class="prob-num">Problem 28</span>
-            <span class="prob-topic">Principles of Hydraulics</span>
-          </div>
-          <h3>Ultimate Heights in a U-Tube</h3>
-          <p>
-            Interactive solver for fluid equilibrium and ultimate liquid heights inside a U-tube manometer setup.
-          </p>
-          <div class="file-ref">3105-principles-of-hydraulics-p28-calaque.html</div>
-          <span class="open-link">Open Problem 28 →</span>
-        </a>
-
-        <!-- Problem 29 -->
-        <a href="3105-rotating-vessels-p29-calaque.html" class="problem-card">
-          <div class="card-top">
-            <span class="prob-num">Problem 29</span>
-            <span class="prob-topic">Rotating Vessels</span>
-          </div>
-          <h3>Rotating Closed Cylinder (CE Board Nov. 1993, Prob. 4-15)</h3>
-          <p>
-            Interactive analysis of fluid pressure distribution and paraboloid geometry inside a rotating closed cylindrical vessel.
-          </p>
-          <div class="file-ref">3105-rotating-vessels-p29-calaque.html</div>
-          <span class="open-link">Open Problem 29 →</span>
-        </a>
-
-        <!-- Problem 30 -->
-        <a href="3105-multiple-reservoir-p30-calaque.html" class="problem-card">
-          <div class="card-top">
-            <span class="prob-num">Problem 30</span>
-            <span class="prob-topic">Multiple Reservoir</span>
-          </div>
-          <h3>Multi-Reservoir Pipe Network (Prob. 7-64)</h3>
-          <p>
-            Interactive solver for flow directions, discharge distribution, and energy balance across connected reservoirs.
-          </p>
-          <div class="file-ref">3105-multiple-reservoir-p30-calaque.html</div>
-          <span class="open-link">Open Problem 30 →</span>
-        </a>
+      <div class="profile-info">
+        <span class="profile-tag">About Me &amp; Pictures</span>
+        <h3>Aira Mae M. Calaque</h3>
+        <p class="profile-meta">
+          BS Civil Engineering &bull; Section CE 3105 &bull; SR-Code: 23-05584 &bull; 23-05584@g.batstate-u.edu.ph
+        </p>
       </div>
-    </section>
 
-    <!-- Quick Navigation -->
-    <section id="quick-nav">
-      <div class="quick-list">
-        <p><strong>Direct links:</strong> Jump straight to any solver page from here.</p>
-        <div class="quick-btns">
-          <a href="3105-principles-of-hydraulics-p28-calaque.html">P28 · U-Tube</a>
-          <a href="3105-rotating-vessels-p29-calaque.html">P29 · Rotating Cylinder</a>
-          <a href="3105-multiple-reservoir-p30-calaque.html">P30 · Multi-Reservoir</a>
+      <span class="profile-cta">
+        View Details &amp; Pictures &rarr;
+      </span>
+    </a>
+
+    <!-- 2. INTERACTIVE PROBLEMS -->
+    <div class="section-heading">
+      <h2>Interactive Problems</h2>
+      <span>3 standalone solvers (SI Units)</span>
+    </div>
+
+    <div class="problems-grid">
+      <a href="3105-principles-of-hydraulics-p28-calaque.html" class="problem-card">
+        <div class="problem-header-row">
+          <span class="problem-badge">Problem 28</span>
+          <span class="problem-topic">Fluid Statics</span>
         </div>
-      </div>
-    </section>
+        <h3>Ultimate Heights in a U-Tube</h3>
+        <p class="problem-desc">
+          Interactive solver with live U-tube cross-section schematics (Figures a &amp; b), editable parameters, governing equations, and step-by-step calculations.
+        </p>
+        <div class="problem-footer">
+          <span>Open Interactive Solver</span>
+          <span class="arrow">&rarr;</span>
+        </div>
+      </a>
+
+      <a href="3105-rotating-vessels-p29-calaque.html" class="problem-card">
+        <div class="problem-header-row">
+          <span class="problem-badge">Problem 29</span>
+          <span class="problem-topic">Rotating Vessels</span>
+        </div>
+        <h3>Rotating Closed Cylinder</h3>
+        <p class="problem-desc">
+          CE Board November 1993 (Prob. 4-15) solver featuring live developed side-wall and rotating cylinder cross-section diagrams with real-time outputs.
+        </p>
+        <div class="problem-footer">
+          <span>Open Interactive Solver</span>
+          <span class="arrow">&rarr;</span>
+        </div>
+      </a>
+
+      <a href="3105-multiple-reservoir-p30-calaque.html" class="problem-card">
+        <div class="problem-header-row">
+          <span class="problem-badge">Problem 30</span>
+          <span class="problem-topic">Pipe Networks</span>
+        </div>
+        <h3>Multi-Reservoir Pipe Network (Prob. 7-64)</h3>
+        <p class="problem-desc">
+          Interactive multi-reservoir solver with live network schematics, hydraulic grade line calculations, and step-by-step iterative solution display.
+        </p>
+        <div class="problem-footer">
+          <span>Open Interactive Solver</span>
+          <span class="arrow">&rarr;</span>
+        </div>
+      </a>
+    </div>
   </main>
 
-  <footer>
-    <p>
-      <strong>Aira Mae M. Calaque</strong> · BS Civil Engineering (CE-3105) · Batangas State University — Alangilan Campus<br />
-      CE 410 — Hydraulics · First Semester, AY 2026–2027
-    </p>
+  <footer class="footer-bar">
+    CE 3105 &ndash; Hydraulics (CE 410) &bull; Aira Mae M. Calaque (23-05584) &bull; Instructor: Engr. John Michael Dagohoy
   </footer>
-
 </body>
 </html>
