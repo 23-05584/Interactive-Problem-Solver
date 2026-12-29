@@ -1,0 +1,1862 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROBLEM 30: Multi-Reservoir Pipe Network (Problem 7-64)</title>
+  <style>
+    :root {
+      --primary: #991b1b;
+      --primary-dark: #7f1d1d;
+      --charcoal: #1e242b;
+      --accent: #b91c1c;
+      --accent-soft: #fef2f2;
+      --accent-border: #fecaca;
+      --bg: #f3f4f6;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --muted: #64748b;
+      --safe-bg: #dcfce7;
+      --safe-border: #86efac;
+      --safe-text: #15803d;
+      --err-bg: #fef2f2;
+      --err-border: #ef4444;
+      --err-text: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    /* Top Header Banner */
+    .site-header {
+      font-family: "Consolas", "Courier New", ui-monospace, monospace;
+      background: linear-gradient(135deg, #1e242b 0%, #7f1d1d 62%, #991b1b 100%);
+      color: #ffffff;
+      border-bottom: 4px solid #b91c1c;
+      padding: 26px 20px 24px;
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .header-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fca5a5;
+      margin-bottom: 6px;
+    }
+
+    .header-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.25;
+      margin-bottom: 0;
+    }
+
+    /* Main Container */
+    .page-wrap {
+      max-width: 1180px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+
+    .solver-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+    }
+
+    .card-top {
+      padding: 20px 26px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-top h2 {
+      font-size: 1.26rem;
+      font-weight: 800;
+      color: var(--charcoal);
+    }
+
+    .id-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: var(--primary);
+      border: 1px solid var(--accent-border);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    /* Dynamic Problem Statement */
+    .problem-box {
+      margin: 20px 26px 0;
+      padding: 14px 18px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid #991b1b;
+      border-radius: 8px;
+      font-size: 0.94rem;
+    }
+
+    .live-val {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--primary);
+      font-weight: 700;
+      padding: 0 5px;
+      border-radius: 4px;
+      border: 1px solid var(--accent-border);
+    }
+
+    /* Two-Column Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 405px 1fr;
+      gap: 24px;
+      padding: 22px 26px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+        padding: 18px;
+      }
+      .card-top,
+      .section-block {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+      .problem-box {
+        margin: 16px 18px 0;
+      }
+    }
+
+    .sub-panel {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .section-label {
+      font-size: 0.79rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--primary);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-label span.sub {
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 0.76rem;
+    }
+
+    /* Controls */
+    .param-group {
+      margin-bottom: 14px;
+    }
+
+    .param-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 5px;
+      gap: 8px;
+    }
+
+    .param-header label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .param-unit-hint {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .param-unit-hint.hint-supply {
+      color: #1d4ed8;
+    }
+
+    .param-unit-hint.hint-receive {
+      color: #15803d;
+    }
+
+    .control-row {
+      display: grid;
+      grid-template-columns: 1fr 118px;
+      gap: 10px;
+      align-items: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .num-wrap {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .num-wrap input[type="number"] {
+      width: 100%;
+      padding: 6px 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-right: none;
+      border-radius: 6px 0 0 6px;
+      outline: none;
+    }
+
+    .num-wrap input[type="number"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(153, 27, 27, 0.16);
+      position: relative;
+      z-index: 1;
+    }
+
+    .unit-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 8px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      background: #e2e8f0;
+      border: 1px solid #cbd5e1;
+      border-radius: 0 6px 6px 0;
+      white-space: nowrap;
+    }
+
+    /* Compact Pipe Properties Table */
+    .pipe-table-wrap {
+      margin: 14px 0 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .pipe-table-title {
+      background: #f1f5f9;
+      padding: 7px 10px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--charcoal);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pipe-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+    }
+
+    .pipe-table th {
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-weight: 700;
+      text-align: center;
+      padding: 6px 4px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.71rem;
+    }
+
+    .pipe-table th:first-child,
+    .pipe-table td:first-child {
+      text-align: left;
+      padding-left: 8px;
+      font-weight: 700;
+      color: var(--charcoal);
+      white-space: nowrap;
+    }
+
+    .pipe-table td {
+      padding: 5px 4px;
+      border-bottom: 1px solid #f1f5f9;
+      text-align: center;
+    }
+
+    .pipe-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pipe-table input[type="number"] {
+      width: 100%;
+      max-width: 72px;
+      padding: 4px 5px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: right;
+      color: var(--text);
+      background: var(--surface-alt);
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      outline: none;
+    }
+
+    .pipe-table input[type="number"]:focus {
+      background: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(153, 27, 27, 0.14);
+    }
+
+    .pipe-sub-label {
+      font-weight: 500;
+      font-size: 0.69rem;
+      color: var(--muted);
+    }
+
+    /* Preset Groups */
+    .control-subhead {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin: 10px 0 6px;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preset-btn {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--accent-soft);
+    }
+
+    .preset-btn.active {
+      background: var(--charcoal);
+      border-color: var(--charcoal);
+      color: #ffffff;
+    }
+
+    .preset-btn:focus-visible,
+    .btn-reset:focus-visible,
+    input[type="range"]:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .btn-reset {
+      width: 100%;
+      margin-top: 12px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--primary);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-reset:hover {
+      background: var(--primary-dark);
+    }
+
+    .error-box {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--err-bg);
+      border: 1px solid var(--err-border);
+      color: var(--err-text);
+      font-size: 0.83rem;
+    }
+
+    .error-box.visible {
+      display: block;
+    }
+
+    .error-box ul {
+      margin: 4px 0 0 18px;
+    }
+
+    /* Diagram Container */
+    .diagram-panel {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .diagram-panel svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .diagram-note {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    /* Full-Width Content Sections */
+    .section-block {
+      padding: 0 26px 24px;
+    }
+
+    /* Formulas Grid */
+    .formulas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .formulas-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .formulas-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .formula-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .formula-name {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .formula-eq {
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 4px;
+    }
+
+    .formula-note {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* Key Outputs Grid (5 cards) */
+    .outputs-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .outputs-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .outputs-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 420px) {
+      .outputs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .out-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--charcoal);
+      border-radius: 9px;
+      padding: 13px 14px;
+    }
+
+    .out-card.primary-result {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-top: 4px solid var(--primary);
+    }
+
+    .out-label {
+      font-size: 0.71rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .out-value {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--charcoal);
+      line-height: 1.2;
+    }
+
+    .out-card.primary-result .out-value {
+      color: var(--primary);
+      font-size: 1.44rem;
+    }
+
+    .out-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Status Banner */
+    .status-banner {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--safe-bg);
+      border: 1px solid var(--safe-border);
+      color: var(--safe-text);
+    }
+
+    .status-banner.invalid {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    /* Step-by-Step Cards */
+    .steps-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      list-style: none;
+    }
+
+    .step-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--charcoal);
+      border-radius: 8px;
+      padding: 13px 16px;
+    }
+
+    .step-card.final-step {
+      border-left-color: var(--primary);
+      background: #fffafa;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 5px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--charcoal);
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .step-card.final-step .step-num {
+      background: var(--primary);
+    }
+
+    .step-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--charcoal);
+    }
+
+    .step-formula {
+      font-family: "Cambria Math", Georgia, serif;
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-left: 34px;
+    }
+
+    .step-sub {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.81rem;
+      color: var(--muted);
+      margin-left: 34px;
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .step-result {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-left: 34px;
+      margin-top: 4px;
+    }
+
+    /* Final Answers Summary Box */
+    .final-answers-box {
+      background: linear-gradient(180deg, #fff5f5 0%, #ffffff 100%);
+      border: 2px solid var(--primary);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .final-hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px dashed var(--accent-border);
+    }
+
+    @media (max-width: 680px) {
+      .final-hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .final-hero-item {
+      background: #ffffff;
+      border: 2px solid var(--primary);
+      border-radius: 9px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .final-hero-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--charcoal);
+      line-height: 1.3;
+    }
+
+    .final-hero-label small {
+      display: block;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .final-hero-val {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .final-hero-pill {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    .final-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      min-width: 680px;
+    }
+
+    .final-table th,
+    .final-table td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .final-table th {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--surface-alt);
+    }
+
+    .final-table td.val-cell {
+      font-weight: 800;
+      color: var(--charcoal);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      white-space: nowrap;
+    }
+
+    .final-table tr.main-row td {
+      background: var(--accent-soft);
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .dir-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: #e2e8f0;
+      color: var(--charcoal);
+      white-space: nowrap;
+    }
+
+    .dir-pill.reversed {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+    }
+
+    .rounding-note {
+      margin-top: 12px;
+      font-size: 0.79rem;
+      color: var(--muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      line-height: 1.5;
+    }
+
+    .rounding-note p + p {
+      margin-top: 6px;
+    }
+
+    .footer-bar {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header Banner -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-eyebrow">CE 3105 - HYDRAULICS &bull; INTERACTIVE PROBLEM SOLVER</div>
+      <h1 class="header-title">PROBLEM 30: Multi-Reservoir Pipe Network (Prob. 7-64)</h1>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="solver-card" id="solver-p30" aria-labelledby="p30-heading">
+      <!-- Card Top Bar -->
+      <div class="card-top">
+        <h2 id="p30-heading">Problem 30: Flow in Each Pipe &amp; Elevation of Reservoir C</h2>
+        <span class="id-badge">Problem 30 &bull; SI Units (Darcy-Weisbach)</span>
+      </div>
+
+      <!-- Dynamic Problem Statement -->
+      <div class="problem-box">
+        <strong>Problem Statement (Problem 7-64):</strong> Determine the flow in each pipe (<strong>Q<sub>1</sub></strong> through <strong>Q<sub>5</sub></strong>) in the branching four-reservoir network shown and the water-surface elevation of reservoir <strong>C</strong> if the inflow to reservoir <strong>A</strong> is
+        <span class="live-val" id="p30-stmt-Q1-Ls">515 L/s</span> (<span class="live-val" id="p30-stmt-Q1-m3s">0.515 m&sup3;/s</span>).
+        Known reservoir elevations are El. A = <span class="live-val" id="p30-stmt-EA">80.0 m</span>,
+        El. B = <span class="live-val" id="p30-stmt-EB">90.0 m</span>, and
+        El. D = <span class="live-val" id="p30-stmt-ED">90.0 m</span>.
+      </div>
+
+      <!-- Two-Column Workspace -->
+      <div class="workspace-grid">
+        <aside class="sub-panel">
+          <div class="section-label">
+            <span>Interactive Given Parameters</span>
+            <span class="sub">Edit or Drag</span>
+          </div>
+
+          <!-- Inflow to Reservoir A (Q1) -->
+          <div class="param-group">
+            <div class="param-header">
+              <label for="p30-Q1">Inflow to Reservoir A (Q<sub>1</sub>)</label>
+              <span class="param-unit-hint" id="p30-hint-Q1">= 0.515 m&sup3;/s</span>
+            </div>
+            <div class="control-row">
+              <input type="range" id="p30-Q1-slider" min="50" max="1200" step="5" value="515" aria-label="Inflow to reservoir A slider" />
+              <div class="num-wrap">
+                <input type="number" id="p30-Q1" value="515" step="5" min="1" aria-label="Inflow to reservoir A in liters per second" />
+                <span class="unit-pill">L/s</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reservoir A Elevation -->
+          <div class="param-group">
+            <div class="param-header">
+              <label for="p30-EA">Reservoir A Elevation (El. A)</label>
+              <span class="param-unit-hint hint-receive" id="p30-hint-EA">Receiving Inflow</span>
+            </div>
+            <div class="control-row">
+              <input type="range" id="p30-EA-slider" min="40" max="110" step="0.5" value="80" aria-label="Reservoir A elevation slider" />
+              <div class="num-wrap">
+                <input type="number" id="p30-EA" value="80" step="0.5" aria-label="Reservoir A elevation in meters" />
+                <span class="unit-pill">m</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reservoir B Elevation -->
+          <div class="param-group">
+            <div class="param-header">
+              <label for="p30-EB">Reservoir B Elevation (El. B)</label>
+              <span class="param-unit-hint hint-supply" id="p30-hint-EB">Supplies E</span>
+            </div>
+            <div class="control-row">
+              <input type="range" id="p30-EB-slider" min="50" max="130" step="0.5" value="90" aria-label="Reservoir B elevation slider" />
+              <div class="num-wrap">
+                <input type="number" id="p30-EB" value="90" step="0.5" aria-label="Reservoir B elevation in meters" />
+                <span class="unit-pill">m</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reservoir D Elevation -->
+          <div class="param-group">
+            <div class="param-header">
+              <label for="p30-ED">Reservoir D Elevation (El. D)</label>
+              <span class="param-unit-hint hint-receive" id="p30-hint-ED">Receives from F</span>
+            </div>
+            <div class="control-row">
+              <input type="range" id="p30-ED-slider" min="50" max="130" step="0.5" value="90" aria-label="Reservoir D elevation slider" />
+              <div class="num-wrap">
+                <input type="number" id="p30-ED" value="90" step="0.5" aria-label="Reservoir D elevation in meters" />
+                <span class="unit-pill">m</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact Pipe Properties Table -->
+          <div class="pipe-table-wrap">
+            <div class="pipe-table-title">Pipe Properties (Editable)</div>
+            <table class="pipe-table">
+              <thead>
+                <tr>
+                  <th>Pipe</th>
+                  <th>L (m)</th>
+                  <th>D (mm)</th>
+                  <th>f</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>&#9312; <span class="pipe-sub-label">A&ndash;E</span></td>
+                  <td><input type="number" id="p30-L1" value="600" step="10" min="1" aria-label="Pipe 1 length in meters" /></td>
+                  <td><input type="number" id="p30-D1" value="600" step="10" min="10" aria-label="Pipe 1 diameter in millimeters" /></td>
+                  <td><input type="number" id="p30-f1" value="0.025" step="0.001" min="0.001" aria-label="Pipe 1 friction factor" /></td>
+                </tr>
+                <tr>
+                  <td>&#9313; <span class="pipe-sub-label">B&ndash;E</span></td>
+                  <td><input type="number" id="p30-L2" value="600" step="10" min="1" aria-label="Pipe 2 length in meters" /></td>
+                  <td><input type="number" id="p30-D2" value="450" step="10" min="10" aria-label="Pipe 2 diameter in millimeters" /></td>
+                  <td><input type="number" id="p30-f2" value="0.030" step="0.001" min="0.001" aria-label="Pipe 2 friction factor" /></td>
+                </tr>
+                <tr>
+                  <td>&#9314; <span class="pipe-sub-label">E&ndash;F</span></td>
+                  <td><input type="number" id="p30-L3" value="900" step="10" min="1" aria-label="Pipe 3 length in meters" /></td>
+                  <td><input type="number" id="p30-D3" value="450" step="10" min="10" aria-label="Pipe 3 diameter in millimeters" /></td>
+                  <td><input type="number" id="p30-f3" value="0.030" step="0.001" min="0.001" aria-label="Pipe 3 friction factor" /></td>
+                </tr>
+                <tr>
+                  <td>&#9315; <span class="pipe-sub-label">C&ndash;F</span></td>
+                  <td><input type="number" id="p30-L4" value="300" step="10" min="1" aria-label="Pipe 4 length in meters" /></td>
+                  <td><input type="number" id="p30-D4" value="450" step="10" min="10" aria-label="Pipe 4 diameter in millimeters" /></td>
+                  <td><input type="number" id="p30-f4" value="0.030" step="0.001" min="0.001" aria-label="Pipe 4 friction factor" /></td>
+                </tr>
+                <tr>
+                  <td>&#9316; <span class="pipe-sub-label">F&ndash;D</span></td>
+                  <td><input type="number" id="p30-L5" value="300" step="10" min="1" aria-label="Pipe 5 length in meters" /></td>
+                  <td><input type="number" id="p30-D5" value="450" step="10" min="10" aria-label="Pipe 5 diameter in millimeters" /></td>
+                  <td><input type="number" id="p30-f5" value="0.030" step="0.001" min="0.001" aria-label="Pipe 5 friction factor" /></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Darcy-Weisbach Constant Presets -->
+          <div class="control-subhead">Darcy-Weisbach Constant (k)</div>
+          <div class="preset-row">
+            <button type="button" class="preset-btn active" id="p30-k-textbook" data-kmode="textbook">Textbook k = 0.0826</button>
+            <button type="button" class="preset-btn" id="p30-k-exact" data-kmode="exact">Exact 8/(&pi;&sup2;g) &approx; 0.08263</button>
+          </div>
+
+          <!-- Scenario Presets -->
+          <div class="control-subhead">Scenario Presets</div>
+          <div class="preset-row">
+            <button type="button" class="preset-btn scenario-btn" data-q1="700" data-ea="80" data-eb="90" data-ed="90">High Inflow (700 L/s)</button>
+            <button type="button" class="preset-btn scenario-btn" data-q1="515" data-ea="80" data-eb="82" data-ed="90">Flow Reversal (El. B=82 m)</button>
+            <button type="button" class="preset-btn scenario-btn" data-q1="515" data-ea="80" data-eb="95" data-ed="95">Equal El. B &amp; D (95 m)</button>
+          </div>
+
+          <button type="button" class="btn-reset" id="p30-reset-btn">
+            Reset to Default Values (Problem 30)
+          </button>
+
+          <div class="error-box" id="p30-error" role="alert" aria-live="polite"></div>
+        </aside>
+
+        <!-- Right Panel: Live Proportional SVG Schematic Diagram -->
+        <div class="diagram-panel">
+          <div class="section-label">
+            <span>Live Network Schematic &amp; Hydraulic Grade Line (HGL)</span>
+            <span class="sub">Dynamic Flow &amp; Elevation</span>
+          </div>
+          <svg id="p30-svg" viewBox="0 0 740 460" role="img" aria-label="Four-reservoir branching pipe network schematic showing reservoirs A, B, C, D, junctions E and F, pipes 1 through 5, flow arrows, and dynamic hydraulic grade line">
+            <defs>
+              <pattern id="p30-water-dots" width="8" height="8" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="0.8" fill="#1d4ed8" fill-opacity="0.32" />
+                <circle cx="6" cy="6" r="0.8" fill="#1d4ed8" fill-opacity="0.32" />
+              </pattern>
+              <pattern id="p30-concrete" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <rect width="6" height="6" fill="#cbd5e1" />
+                <line x1="0" y1="0" x2="0" y2="6" stroke="#64748b" stroke-width="1.2" />
+              </pattern>
+              <marker id="p30-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#1e242b" />
+              </marker>
+              <marker id="p30-dim-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 10 1.5 L 1 5 L 10 8.5 z" fill="#991b1b" />
+              </marker>
+              <marker id="p30-dim-end" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#991b1b" />
+              </marker>
+            </defs>
+            <g id="p30-svg-layer"></g>
+          </svg>
+          <div class="diagram-note" id="p30-flow-caption">
+            Active Flow Directions: 1: E&rarr;A &bull; 2: B&rarr;E &bull; 3: F&rarr;E &bull; 4: C&rarr;F &bull; 5: F&rarr;D
+          </div>
+        </div>
+      </div>
+
+      <!-- GOVERNING EQUATIONS -->
+      <div class="section-block">
+        <div class="section-label">
+          <span>Governing Equations</span>
+          <span class="sub">Darcy-Weisbach Friction Loss &amp; Continuity</span>
+        </div>
+
+        <div class="formulas-grid">
+          <div class="formula-card">
+            <div class="formula-name">1. Darcy-Weisbach Head Loss</div>
+            <div class="formula-eq">h<sub>f</sub> = k &middot; f &middot; L &middot; Q&sup2; / D&#x2075;</div>
+            <div class="formula-note">SI constant k = 0.0826 (or exact 8/(&pi;&sup2;g) &approx; 0.08263)</div>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-name">2. Pipe Resistance Factor</div>
+            <div class="formula-eq">K<sub>i</sub> = k &middot; f<sub>i</sub> &middot; L<sub>i</sub> / D<sub>i</sub>&#x2075; &nbsp;&rArr;&nbsp; Q<sub>i</sub> = &radic;(h<sub>fi</sub> / K<sub>i</sub>)</div>
+            <div class="formula-note">D<sub>i</sub> in meters (D<sub>m</sub> = D<sub>mm</sub> / 1000)</div>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-name">3. Junction E Continuity</div>
+            <div class="formula-eq">Q<sub>2</sub> + Q<sub>3</sub> = Q<sub>1</sub> &nbsp;(&Sigma;Q<sub>in</sub> = &Sigma;Q<sub>out</sub>)</div>
+            <div class="formula-note">Signed balance: Q<sub>3&rarr;E</sub> = Q<sub>1</sub> &minus; Q<sub>2&rarr;E</sub></div>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-name">4. Junction F Continuity</div>
+            <div class="formula-eq">Q<sub>4</sub> = Q<sub>3</sub> + Q<sub>5</sub> &nbsp;(&Sigma;Q<sub>in</sub> = &Sigma;Q<sub>out</sub>)</div>
+            <div class="formula-note">Signed balance: Q<sub>4&rarr;F</sub> = Q<sub>3&rarr;E</sub> + Q<sub>5(F&rarr;D)</sub></div>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-name">5. HGL at Junction E</div>
+            <div class="formula-eq">Elev. E&prime; = Elev. A + h<sub>f1</sub></div>
+            <div class="formula-note">Head rises upstream against flow E &rarr; A</div>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-name">6. Elevation of Reservoir C</div>
+            <div class="formula-eq">Elev. C = Elev. F&prime; &plusmn; h<sub>f4</sub></div>
+            <div class="formula-note">(+) when C supplies F; (&minus;) when F supplies C</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KEY COMPUTED OUTPUTS -->
+      <div class="section-block">
+        <div class="section-label">
+          <span>Key Computed Outputs</span>
+          <span class="sub">Live SI Results</span>
+        </div>
+
+        <div class="outputs-grid">
+          <div class="out-card primary-result">
+            <div class="out-label">Elevation of C (El. C)</div>
+            <div class="out-value" id="p30-out-EC">99.69 m</div>
+            <div class="out-sub" id="p30-out-EC-sub">Reservoir C WSE</div>
+          </div>
+
+          <div class="out-card">
+            <div class="out-label">Pipe &#9313; Flow (Q<sub>2</sub>)</div>
+            <div class="out-value" id="p30-out-Q2">0.268 m&sup3;/s</div>
+            <div class="out-sub" id="p30-out-Q2-sub">268.2 L/s &bull; B &rarr; E</div>
+          </div>
+
+          <div class="out-card">
+            <div class="out-label">Pipe &#9314; Flow (Q<sub>3</sub>)</div>
+            <div class="out-value" id="p30-out-Q3">0.247 m&sup3;/s</div>
+            <div class="out-sub" id="p30-out-Q3-sub">246.8 L/s &bull; F &rarr; E</div>
+          </div>
+
+          <div class="out-card">
+            <div class="out-label">Pipe &#9315; Flow (Q<sub>4</sub>)</div>
+            <div class="out-value" id="p30-out-Q4">0.448 m&sup3;/s</div>
+            <div class="out-sub" id="p30-out-Q4-sub">447.6 L/s &bull; C &rarr; F</div>
+          </div>
+
+          <div class="out-card">
+            <div class="out-label">Pipe &#9316; Flow (Q<sub>5</sub>)</div>
+            <div class="out-value" id="p30-out-Q5">0.201 m&sup3;/s</div>
+            <div class="out-sub" id="p30-out-Q5-sub">200.8 L/s &bull; F &rarr; D</div>
+          </div>
+        </div>
+
+        <div class="status-banner" id="p30-status-banner">
+          <span id="p30-status-text">&#10003; Continuity Verification Passed: Junction E residual = 0.000 m&sup3;/s &bull; Junction F residual = 0.000 m&sup3;/s</span>
+          <span id="p30-status-extra">k = 0.0826</span>
+        </div>
+      </div>
+
+      <!-- STEP-BY-STEP SOLUTION -->
+      <div class="section-block">
+        <div class="section-label">
+          <span>Step-by-Step Solution</span>
+          <span class="sub">Formula &rarr; Live Substitution &rarr; Result</span>
+        </div>
+        <ol class="steps-grid" id="p30-steps"></ol>
+      </div>
+
+      <!-- FINAL ANSWERS SUMMARY -->
+      <div class="section-block">
+        <div class="section-label">
+          <span>Final Answers Summary</span>
+          <span class="sub">Verified Network Table</span>
+        </div>
+
+        <div class="final-answers-box">
+          <div class="final-hero-grid">
+            <div class="final-hero-item">
+              <div class="final-hero-label">
+                Elevation of Reservoir C (Elev. C)
+                <small id="p30-fin-EC-sub">Elev. F&prime; = 91.62 m &bull; h<sub>f4</sub> = 8.07 m</small>
+              </div>
+              <div class="final-hero-val" id="p30-fin-EC-hero">99.69 m</div>
+            </div>
+
+            <div class="final-hero-item">
+              <div class="final-hero-label">
+                <span id="p30-fin-Q4-title">Supply Flow from C / Pipe &#9315; (Q<sub>4</sub>)</span>
+                <small id="p30-fin-Q4-sub">447.6 L/s &bull; C &rarr; F</small>
+                <span class="final-hero-pill" id="p30-fin-Q4-pill">Q&#x2084; = Q&#x2083; + Q&#x2085;</span>
+              </div>
+              <div class="final-hero-val" id="p30-fin-Q4-hero">0.448 m&sup3;/s</div>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="final-table">
+              <thead>
+                <tr>
+                  <th>Pipe</th>
+                  <th>Segment</th>
+                  <th>L / D / f</th>
+                  <th>Head Loss h<sub>f</sub> (m)</th>
+                  <th>Velocity (m/s)</th>
+                  <th>Flow Q (m&sup3;/s)</th>
+                  <th>Flow Q (L/s)</th>
+                  <th>Direction</th>
+                </tr>
+              </thead>
+              <tbody id="p30-summary-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="rounding-note">
+            <p><strong>Full-Precision vs. Textbook Reference:</strong> With full double precision and Darcy-Weisbach constant <strong>k = 0.0826</strong>, the default Problem 7-64 solution yields Q<sub>1</sub> = 0.515 m&sup3;/s, Q<sub>2</sub> = 0.268 m&sup3;/s, Q<sub>3</sub> = 0.247 m&sup3;/s, Q<sub>4</sub> = 0.448 m&sup3;/s, Q<sub>5</sub> = 0.201 m&sup3;/s, Elev. E&prime; = 84.23 m, Elev. F&prime; = 91.62 m, and <strong>Elev. C = 99.69 m</strong>.</p>
+            <p><strong>Textbook Step-Rounded Reference:</strong> Rounding intermediate values to 2&ndash;3 decimals gives h<sub>f1</sub> = 4.23 m, Elev. E&prime; = 84.23 m, h<sub>f2</sub> = 5.77 m, Q<sub>2</sub> = 0.268 m&sup3;/s, Q<sub>3</sub> = 0.247 m&sup3;/s, h<sub>f3</sub> = 7.37 m, Elev. F&prime; = 91.60 m, h<sub>f5</sub> = 1.60 m, Q<sub>5</sub> = 0.199 m&sup3;/s, Q<sub>4</sub> = 0.446 m&sup3;/s, h<sub>f4</sub> = 8.01 m, and <strong>Elev. C = 99.61 m</strong> (~0.08% difference purely from rounding intermediate Q<sub>3</sub>).</p>
+            <p><strong>Textbook Print Errata Noted:</strong> In the printed solution, the vertical arrow between F&prime; and D is mislabeled <em>h<sub>f3</sub></em> instead of <em>h<sub>f5</sub></em>, and the h<sub>f5</sub> equation prints <em>Q<sub>3</sub>&sup2; / &ldquo;Flow in pipe 3&rdquo;</em> instead of <em>Q<sub>5</sub>&sup2; / &ldquo;Flow in pipe 5&rdquo;</em> (the numerical math itself correctly uses L<sub>5</sub> = 300 m to solve Q<sub>5</sub>). This solver labels all pipes and head losses accurately.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-bar">
+      CE 3105 - Principles of Hydraulics &bull; Problem 30 (Problem 7-64) &bull; Interactive Single-File Solver
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const DEFAULTS = {
+        Q1_Ls: 515,
+        EA: 80,
+        EB: 90,
+        ED: 90,
+        kMode: "textbook",
+        pipes: [
+          { L: 600, D: 600, f: 0.025 },
+          { L: 600, D: 450, f: 0.030 },
+          { L: 900, D: 450, f: 0.030 },
+          { L: 300, D: 450, f: 0.030 },
+          { L: 300, D: 450, f: 0.030 }
+        ]
+      };
+
+      const G_VAL = 9.81;
+      const K_TEXTBOOK = 0.0826;
+      const K_EXACT = 8 / (Math.PI * Math.PI * G_VAL);
+      let kMode = DEFAULTS.kMode;
+
+      // Input & Slider Elements
+      const elQ1 = document.getElementById("p30-Q1");
+      const slQ1 = document.getElementById("p30-Q1-slider");
+      const elEA = document.getElementById("p30-EA");
+      const slEA = document.getElementById("p30-EA-slider");
+      const elEB = document.getElementById("p30-EB");
+      const slEB = document.getElementById("p30-EB-slider");
+      const elED = document.getElementById("p30-ED");
+      const slED = document.getElementById("p30-ED-slider");
+
+      const pipeInputs = [1, 2, 3, 4, 5].map((i) => ({
+        L: document.getElementById(`p30-L${i}`),
+        D: document.getElementById(`p30-D${i}`),
+        f: document.getElementById(`p30-f${i}`)
+      }));
+
+      // Statement & Hints
+      const stmtQ1Ls = document.getElementById("p30-stmt-Q1-Ls");
+      const stmtQ1m3s = document.getElementById("p30-stmt-Q1-m3s");
+      const stmtEA = document.getElementById("p30-stmt-EA");
+      const stmtEB = document.getElementById("p30-stmt-EB");
+      const stmtED = document.getElementById("p30-stmt-ED");
+
+      const hintQ1 = document.getElementById("p30-hint-Q1");
+      const hintEB = document.getElementById("p30-hint-EB");
+      const hintED = document.getElementById("p30-hint-ED");
+
+      // Outputs
+      const outEC = document.getElementById("p30-out-EC");
+      const outECSub = document.getElementById("p30-out-EC-sub");
+      const outQ2 = document.getElementById("p30-out-Q2");
+      const outQ2Sub = document.getElementById("p30-out-Q2-sub");
+      const outQ3 = document.getElementById("p30-out-Q3");
+      const outQ3Sub = document.getElementById("p30-out-Q3-sub");
+      const outQ4 = document.getElementById("p30-out-Q4");
+      const outQ4Sub = document.getElementById("p30-out-Q4-sub");
+      const outQ5 = document.getElementById("p30-out-Q5");
+      const outQ5Sub = document.getElementById("p30-out-Q5-sub");
+
+      // Banner, Errors, Caption, Steps, Summary
+      const elError = document.getElementById("p30-error");
+      const elBanner = document.getElementById("p30-status-banner");
+      const elStatusText = document.getElementById("p30-status-text");
+      const elStatusExtra = document.getElementById("p30-status-extra");
+      const elFlowCaption = document.getElementById("p30-flow-caption");
+      const elSteps = document.getElementById("p30-steps");
+      const elTbody = document.getElementById("p30-summary-tbody");
+      const svgLayer = document.getElementById("p30-svg-layer");
+
+      const finECHero = document.getElementById("p30-fin-EC-hero");
+      const finECSub = document.getElementById("p30-fin-EC-sub");
+      const finQ4Title = document.getElementById("p30-fin-Q4-title");
+      const finQ4Sub = document.getElementById("p30-fin-Q4-sub");
+      const finQ4Pill = document.getElementById("p30-fin-Q4-pill");
+      const finQ4Hero = document.getElementById("p30-fin-Q4-hero");
+
+      const btnKTextbook = document.getElementById("p30-k-textbook");
+      const btnKExact = document.getElementById("p30-k-exact");
+      const elReset = document.getElementById("p30-reset-btn");
+
+      function fmt(num, dec) {
+        return num.toLocaleString("en-US", {
+          minimumFractionDigits: dec,
+          maximumFractionDigits: dec
+        });
+      }
+
+      function parseNum(el) {
+        const s = el.value.trim();
+        if (s === "") return NaN;
+        const n = Number(s);
+        return Number.isFinite(n) ? n : NaN;
+      }
+
+      function syncSlider(slider, val) {
+        if (!Number.isFinite(val)) return;
+        const min = Number(slider.min);
+        const max = Number(slider.max);
+        slider.value = Math.min(max, Math.max(min, val));
+      }
+
+      function pipeWidth(D_mm) {
+        if (!Number.isFinite(D_mm)) return 7;
+        return Math.max(5.5, Math.min(11.5, 4.5 + D_mm / 100));
+      }
+
+      // Draw a parallel flow arrow offset perpendicular to a segment (x1,y1)->(x2,y2)
+      function flowArrowSvg(x1, y1, x2, y2, offset, len, label, labelOffset) {
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        const segLen = Math.hypot(dx, dy) || 1;
+        const ux = dx / segLen;
+        const uy = dy / segLen;
+        // Normal vector
+        const nx = -uy;
+        const ny = ux;
+        const mx = (x1 + x2) / 2 + nx * offset;
+        const my = (y1 + y2) / 2 + ny * offset;
+        const ax1 = mx - ux * (len / 2);
+        const ay1 = my - uy * (len / 2);
+        const ax2 = mx + ux * (len / 2);
+        const ay2 = my + uy * (len / 2);
+        const lx = mx + nx * labelOffset;
+        const ly = my + ny * labelOffset;
+        return `
+          <line x1="${ax1.toFixed(1)}" y1="${ay1.toFixed(1)}" x2="${ax2.toFixed(1)}" y2="${ay2.toFixed(1)}"
+                stroke="#1e242b" stroke-width="1.9" marker-end="url(#p30-flow-arrow)" />
+          <rect x="${(lx - 26).toFixed(1)}" y="${(ly - 8).toFixed(1)}" width="52" height="15" rx="3" fill="#ffffff" fill-opacity="0.92" />
+          <text x="${lx.toFixed(1)}" y="${(ly + 3.5).toFixed(1)}" text-anchor="middle" font-size="8.6" font-weight="800" fill="#1e242b">${label}</text>
+        `;
+      }
+
+      function badgeSvg(cx, cy, num) {
+        return `
+          <circle cx="${cx}" cy="${cy}" r="9.5" fill="#ffffff" stroke="#991b1b" stroke-width="1.6" />
+          <text x="${cx}" y="${cy + 3.5}" text-anchor="middle" font-size="9.5" font-weight="900" fill="#991b1b">${num}</text>
+        `;
+      }
+
+      function headDimSvg(x, yTop, yBot, label, side = "left") {
+        const span = Math.abs(yBot - yTop);
+        const midY = (yTop + yBot) / 2;
+        const tx = side === "left" ? x - 6 : x + 6;
+        const anchor = side === "left" ? "end" : "start";
+        if (span < 12) {
+          return `
+            <line x1="${x - 4}" y1="${yTop.toFixed(1)}" x2="${x + 4}" y2="${yTop.toFixed(1)}" stroke="#991b1b" stroke-width="1.1" />
+            <text x="${tx}" y="${(midY + 3).toFixed(1)}" text-anchor="${anchor}" font-size="8.5" font-weight="800" fill="#991b1b">${label}</text>
+          `;
+        }
+        return `
+          <line x1="${x}" y1="${(yTop + 2).toFixed(1)}" x2="${x}" y2="${(yBot - 2).toFixed(1)}"
+                stroke="#991b1b" stroke-width="1.3" marker-start="url(#p30-dim-start)" marker-end="url(#p30-dim-end)" />
+          <rect x="${side === "left" ? x - 78 : x + 4}" y="${(midY - 8).toFixed(1)}" width="74" height="15" rx="3" fill="#fef2f2" stroke="#fecaca" stroke-width="0.9" />
+          <text x="${side === "left" ? x - 41 : x + 41}" y="${(midY + 3).toFixed(1)}" text-anchor="middle" font-size="8.3" font-weight="800" fill="#991b1b">${label}</text>
+        `;
+      }
+
+      function renderReservoir(cx, yWSE, label, elevText, isUnknown = false) {
+        const w = 68;
+        const wallH = 54;
+        const waterDepth = 36;
+        const xL = cx - w / 2;
+        const xR = cx + w / 2;
+        const yRim = yWSE - (wallH - waterDepth);
+        const yBot = yWSE + waterDepth;
+        const fillCol = isUnknown ? "#fecaca" : "#93c5fd";
+        const waveCol = isUnknown ? "#991b1b" : "#1d4ed8";
+
+        return `
+          <!-- Water fill -->
+          <rect x="${xL}" y="${yWSE.toFixed(1)}" width="${w}" height="${waterDepth}" fill="${fillCol}" fill-opacity="0.72" />
+          <rect x="${xL}" y="${yWSE.toFixed(1)}" width="${w}" height="${waterDepth}" fill="url(#p30-water-dots)" />
+          <!-- Concrete U-walls -->
+          <path d="M ${xL - 4},${yRim.toFixed(1)} L ${xL - 4},${yBot + 4} L ${xR + 4},${yBot + 4} L ${xR + 4},${yRim.toFixed(1)} L ${xR},${yRim.toFixed(1)} L ${xR},${yBot} L ${xL},${yBot} L ${xL},${yRim.toFixed(1)} Z"
+                fill="url(#p30-concrete)" stroke="#1e242b" stroke-width="1.3" />
+          <!-- Water surface line + triangle marker -->
+          <line x1="${xL}" y1="${yWSE.toFixed(1)}" x2="${xR}" y2="${yWSE.toFixed(1)}" stroke="${waveCol}" stroke-width="2" />
+          <polygon points="${cx - 12},${yWSE - 7} ${cx - 4},${yWSE - 7} ${cx - 8},${yWSE}" fill="${waveCol}" />
+          <!-- Reservoir letter -->
+          <text x="${cx}" y="${(yWSE + 23).toFixed(1)}" text-anchor="middle" font-size="13.5" font-weight="900" fill="#1e242b">${label}</text>
+          <!-- Elevation badge above rim -->
+          <rect x="${cx - 38}" y="${(yRim - 19).toFixed(1)}" width="76" height="15" rx="3" fill="${isUnknown ? "#fef2f2" : "#ffffff"}" stroke="${isUnknown ? "#991b1b" : "#cbd5e1"}" stroke-width="1" />
+          <text x="${cx}" y="${(yRim - 8.5).toFixed(1)}" text-anchor="middle" font-size="8.6" font-weight="800" fill="${isUnknown ? "#991b1b" : "#1e242b"}">${elevText}</text>
+        `;
+      }
+
+      function renderSVG(res) {
+        if (!res || !res.valid) {
+          svgLayer.innerHTML = `
+            <rect x="40" y="34" width="660" height="390" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.8" />
+            <text x="370" y="212" text-anchor="middle" font-size="16" font-weight="900" fill="#991b1b">Invalid Pipe Network Inputs</text>
+            <text x="370" y="238" text-anchor="middle" font-size="12" font-weight="600" fill="#7f1d1d">Fix the highlighted validation errors on the left to render the live HGL and flow directions.</text>
+          `;
+          return;
+        }
+
+        const {
+          EA, EB, EC, ED, E_Ep, E_Fp,
+          hf1, hf2, hf3, hf4, hf5,
+          Q1, Q2_toE, Q3_toE, Q4_toF, Q5_fromF,
+          Q2_mag, Q3_mag, Q4_mag, Q5_mag,
+          pipes
+        } = res;
+
+        // Dynamic vertical mapping for water surface elevations & HGL nodes
+        const allElev = [EA, EB, EC, ED, E_Ep, E_Fp];
+        const minEl = Math.min(...allElev);
+        const maxEl = Math.max(...allElev);
+        const spanEl = Math.max(4, maxEl - minEl);
+
+        // Keep reservoir WSEs strictly inside y = [58 .. 248] so pipes below remain clean
+        const yTopMap = 58;
+        const yBotMap = 248;
+        const mapY = (el) => {
+          const t = (el - minEl) / spanEl;
+          return yBotMap - t * (yBotMap - yTopMap);
+        };
+
+        const yA = mapY(EA);
+        const yB = mapY(EB);
+        const yC = mapY(EC);
+        const yD = mapY(ED);
+        const yEp = mapY(E_Ep);
+        const yFp = mapY(E_Fp);
+
+        // Fixed clean horizontal centers for reservoirs & junctions
+        const xA = 76, xB = 205, xC = 415, xD = 660;
+        const jE = { x: 268, y: 378 };
+        const jF = { x: 495, y: 300 };
+
+        // Pipe connection endpoints (bottom of each reservoir)
+        const pA = { x: xA + 34, y: yA + 22 };
+        const pB = { x: xB + 12, y: yB + 36 };
+        const pC = { x: xC + 10, y: yC + 36 };
+        const pD = { x: xD - 34, y: yD + 22 };
+
+        // Dynamic flow arrow helpers
+        const a1 = flowArrowSvg(jE.x, jE.y, pA.x, pA.y, 16, 36, `Q₁ ${fmt(Q1, 3)}`, 14);
+        const a2 = Q2_toE >= 0
+          ? flowArrowSvg(pB.x, pB.y, jE.x, jE.y, -16, 34, `Q₂ ${fmt(Q2_mag, 3)}`, -13)
+          : flowArrowSvg(jE.x, jE.y, pB.x, pB.y, 16, 34, `Q₂ ${fmt(Q2_mag, 3)}`, 13);
+        const a3 = Q3_toE >= 0
+          ? flowArrowSvg(jF.x, jF.y, jE.x, jE.y, -17, 42, `Q₃ ${fmt(Q3_mag, 3)}`, -14)
+          : flowArrowSvg(jE.x, jE.y, jF.x, jF.y, 17, 42, `Q₃ ${fmt(Q3_mag, 3)}`, 14);
+        const a4 = Q4_toF >= 0
+          ? flowArrowSvg(pC.x, pC.y, jF.x, jF.y, -17, 34, `Q₄ ${fmt(Q4_mag, 3)}`, -14)
+          : flowArrowSvg(jF.x, jF.y, pC.x, pC.y, 17, 34, `Q₄ ${fmt(Q4_mag, 3)}`, 14);
+        const a5 = Q5_fromF >= 0
+          ? flowArrowSvg(jF.x, jF.y, pD.x, pD.y, -15, 34, `Q₅ ${fmt(Q5_mag, 3)}`, -12)
+          : flowArrowSvg(pD.x, pD.y, jF.x, jF.y, 15, 34, `Q₅ ${fmt(Q5_mag, 3)}`, 12);
+
+        svgLayer.innerHTML = `
+          <!-- Subtle background grid -->
+          <rect x="0" y="0" width="740" height="460" fill="#ffffff" />
+
+          <!-- Horizontal reference datum ticks for E' and F' -->
+          <line x1="22" y1="${yEp.toFixed(1)}" x2="${jE.x}" y2="${yEp.toFixed(1)}" stroke="#fecaca" stroke-width="1" stroke-dasharray="3,3" />
+          <line x1="${jE.x}" y1="${yFp.toFixed(1)}" x2="718" y2="${yFp.toFixed(1)}" stroke="#fecaca" stroke-width="1" stroke-dasharray="3,3" />
+
+          <!-- Solid Pipes ① through ⑤ -->
+          <line x1="${pA.x}" y1="${pA.y.toFixed(1)}" x2="${jE.x}" y2="${jE.y}" stroke="#334155" stroke-width="${pipeWidth(pipes[0].D).toFixed(1)}" stroke-linecap="round" />
+          <line x1="${pB.x}" y1="${pB.y.toFixed(1)}" x2="${jE.x}" y2="${jE.y}" stroke="#334155" stroke-width="${pipeWidth(pipes[1].D).toFixed(1)}" stroke-linecap="round" />
+          <line x1="${jE.x}" y1="${jE.y}" x2="${jF.x}" y2="${jF.y}" stroke="#334155" stroke-width="${pipeWidth(pipes[2].D).toFixed(1)}" stroke-linecap="round" />
+          <line x1="${pC.x}" y1="${pC.y.toFixed(1)}" x2="${jF.x}" y2="${jF.y}" stroke="#334155" stroke-width="${pipeWidth(pipes[3].D).toFixed(1)}" stroke-linecap="round" />
+          <line x1="${jF.x}" y1="${jF.y}" x2="${pD.x}" y2="${pD.y.toFixed(1)}" stroke="#334155" stroke-width="${pipeWidth(pipes[4].D).toFixed(1)}" stroke-linecap="round" />
+
+          <!-- Dashed Crimson Hydraulic Grade Line (HGL) -->
+          <line x1="${xA}" y1="${yA.toFixed(1)}" x2="${jE.x}" y2="${yEp.toFixed(1)}" stroke="#991b1b" stroke-width="1.8" stroke-dasharray="6,4" />
+          <line x1="${xB}" y1="${yB.toFixed(1)}" x2="${jE.x}" y2="${yEp.toFixed(1)}" stroke="#991b1b" stroke-width="1.8" stroke-dasharray="6,4" />
+          <line x1="${jE.x}" y1="${yEp.toFixed(1)}" x2="${jF.x}" y2="${yFp.toFixed(1)}" stroke="#991b1b" stroke-width="2" stroke-dasharray="6,4" />
+          <line x1="${xC}" y1="${yC.toFixed(1)}" x2="${jF.x}" y2="${yFp.toFixed(1)}" stroke="#991b1b" stroke-width="1.8" stroke-dasharray="6,4" />
+          <line x1="${jF.x}" y1="${yFp.toFixed(1)}" x2="${xD}" y2="${yD.toFixed(1)}" stroke="#991b1b" stroke-width="1.8" stroke-dasharray="6,4" />
+
+          <!-- Vertical Projection Lines from E->E' and F->F' -->
+          <line x1="${jE.x}" y1="${yEp.toFixed(1)}" x2="${jE.x}" y2="${jE.y}" stroke="#991b1b" stroke-width="1.2" stroke-dasharray="3,3" />
+          <line x1="${jF.x}" y1="${yFp.toFixed(1)}" x2="${jF.x}" y2="${jF.y}" stroke="#991b1b" stroke-width="1.2" stroke-dasharray="3,3" />
+
+          <!-- Reservoirs A, B, C, D -->
+          ${renderReservoir(xA, yA, "A", `El. ${fmt(EA, 2)} m`, false)}
+          ${renderReservoir(xB, yB, "B", `El. ${fmt(EB, 2)} m`, false)}
+          ${renderReservoir(xC, yC, "C", `El. ${fmt(EC, 2)} m`, true)}
+          ${renderReservoir(xD, yD, "D", `El. ${fmt(ED, 2)} m`, false)}
+
+          <!-- Dynamic Head-Loss Dimension Arrows (avoiding overlaps) -->
+          ${headDimSvg(28, Math.min(yA, yEp), Math.max(yA, yEp), `h_f1 = ${fmt(hf1, 2)} m`, "right")}
+          ${headDimSvg(156, Math.min(yB, yEp), Math.max(yB, yEp), `h_f2 = ${fmt(hf2, 2)} m`, "left")}
+          ${headDimSvg(324, Math.min(yEp, yFp), Math.max(yEp, yFp), `h_f3 = ${fmt(hf3, 2)} m`, "right")}
+          ${headDimSvg(520, Math.min(yC, yFp), Math.max(yC, yFp), `h_f4 = ${fmt(hf4, 2)} m`, "right")}
+          ${headDimSvg(712, Math.min(yFp, yD), Math.max(yFp, yD), `h_f5 = ${fmt(hf5, 2)} m`, "left")}
+
+          <!-- Piezometric Head Points E' & F' -->
+          <circle cx="${jE.x}" cy="${yEp.toFixed(1)}" r="5" fill="#ffffff" stroke="#991b1b" stroke-width="2.2" />
+          <rect x="${jE.x - 42}" y="${(yEp + 8).toFixed(1)}" width="84" height="16" rx="3" fill="#fef2f2" stroke="#991b1b" stroke-width="1" />
+          <text x="${jE.x}" y="${(yEp + 19.5).toFixed(1)}" text-anchor="middle" font-size="8.6" font-weight="800" fill="#991b1b">E&prime; ${fmt(E_Ep, 2)} m</text>
+
+          <circle cx="${jF.x}" cy="${yFp.toFixed(1)}" r="5" fill="#ffffff" stroke="#991b1b" stroke-width="2.2" />
+          <rect x="${jF.x - 42}" y="${(yFp - 24).toFixed(1)}" width="84" height="16" rx="3" fill="#fef2f2" stroke="#991b1b" stroke-width="1" />
+          <text x="${jF.x}" y="${(yFp - 12.5).toFixed(1)}" text-anchor="middle" font-size="8.6" font-weight="800" fill="#991b1b">F&prime; ${fmt(E_Fp, 2)} m</text>
+
+          <!-- Physical Junction Nodes E & F -->
+          <circle cx="${jE.x}" cy="${jE.y}" r="5" fill="#1e242b" stroke="#ffffff" stroke-width="1.5" />
+          <text x="${jE.x}" y="${jE.y + 18}" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1e242b">E</text>
+
+          <circle cx="${jF.x}" cy="${jF.y}" r="5" fill="#1e242b" stroke="#ffffff" stroke-width="1.5" />
+          <text x="${jF.x + 12}" y="${jF.y + 15}" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1e242b">F</text>
+
+          <!-- Dynamic Flow Arrows & Live Q Labels -->
+          ${a1}
+          ${a2}
+          ${a3}
+          ${a4}
+          ${a5}
+
+          <!-- Circled Pipe ID Badges -->
+          ${badgeSvg((pA.x + jE.x) / 2, (pA.y + jE.y) / 2, "1")}
+          ${badgeSvg((pB.x + jE.x) / 2, (pB.y + jE.y) / 2, "2")}
+          ${badgeSvg((jE.x + jF.x) / 2, (jE.y + jF.y) / 2, "3")}
+          ${badgeSvg((pC.x + jF.x) / 2, (pC.y + jF.y) / 2, "4")}
+          ${badgeSvg((jF.x + pD.x) / 2, (jF.y + pD.y) / 2, "5")}
+
+          <!-- Bottom Legend Bar -->
+          <rect x="20" y="422" width="700" height="28" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+          <line x1="38" y1="436" x2="72" y2="436" stroke="#334155" stroke-width="5" stroke-linecap="round" />
+          <text x="80" y="440" font-size="9" font-weight="700" fill="#1e293b">Solid Pipe (&#9312;&ndash;&#9316;)</text>
+
+          <line x1="186" y1="436" x2="222" y2="436" stroke="#991b1b" stroke-width="2" stroke-dasharray="6,4" />
+          <text x="230" y="440" font-size="9" font-weight="700" fill="#991b1b">Hydraulic Grade Line (HGL)</text>
+
+          <circle cx="394" cy="436" r="4.5" fill="#ffffff" stroke="#991b1b" stroke-width="2" />
+          <text x="405" y="440" font-size="9" font-weight="700" fill="#1e293b">Piezometric Points (E&prime;, F&prime;)</text>
+
+          <line x1="560" y1="436" x2="594" y2="436" stroke="#1e242b" stroke-width="1.9" marker-end="url(#p30-flow-arrow)" />
+          <text x="602" y="440" font-size="9" font-weight="700" fill="#1e293b">Flow Direction &amp; Q (m&sup3;/s)</text>
+        `;
+      }
+
+      function setInvalid(errors) {
+        elError.innerHTML =
+          "<strong>Validation Error:</strong><ul>" +
+          errors.map((e) => `<li>${e}</li>`).join("") +
+          "</ul>";
+        elError.classList.add("visible");
+
+        [outEC, outECSub, outQ2, outQ2Sub, outQ3, outQ3Sub, outQ4, outQ4Sub, outQ5, outQ5Sub, finECHero, finECSub, finQ4Hero, finQ4Sub, finQ4Pill].forEach((el) => {
+          el.textContent = "—";
+        });
+        elBanner.classList.add("invalid");
+        elStatusText.textContent = "⚠ Invalid Input State — Fix highlighted parameter(s) to compute network flows.";
+        elStatusExtra.textContent = "No valid solution";
+        elFlowCaption.textContent = "Active Flow Directions: Waiting for valid positive inputs...";
+        elSteps.innerHTML = `<li class="step-card"><div class="step-head"><span class="step-num">!</span><span class="step-title">Waiting for Valid Positive Inputs</span></div><div class="step-sub">Ensure inflow Q₁ &gt; 0 and every pipe has L &gt; 0, D &gt; 0, and f &gt; 0.</div></li>`;
+        elTbody.innerHTML = "";
+        renderSVG({ valid: false });
+      }
+
+      function solveP30() {
+        const Q1_Ls = parseNum(elQ1);
+        const EA = parseNum(elEA);
+        const EB = parseNum(elEB);
+        const ED = parseNum(elED);
+        const pipes = pipeInputs.map((p) => ({
+          L: parseNum(p.L),
+          D: parseNum(p.D),
+          f: parseNum(p.f)
+        }));
+
+        const errors = [];
+        if (!Number.isFinite(Q1_Ls) || Q1_Ls <= 0) errors.push("Inflow to Reservoir A (Q₁) must be greater than 0 L/s.");
+        if (!Number.isFinite(EA)) errors.push("Reservoir A elevation (El. A) must be a valid number.");
+        if (!Number.isFinite(EB)) errors.push("Reservoir B elevation (El. B) must be a valid number.");
+        if (!Number.isFinite(ED)) errors.push("Reservoir D elevation (El. D) must be a valid number.");
+
+        pipes.forEach((p, idx) => {
+          const n = idx + 1;
+          if (!Number.isFinite(p.L) || p.L <= 0) errors.push(`Pipe ${n} length (L${n}) must be greater than 0 m.`);
+          if (!Number.isFinite(p.D) || p.D <= 0) errors.push(`Pipe ${n} diameter (D${n}) must be greater than 0 mm.`);
+          if (!Number.isFinite(p.f) || p.f <= 0) errors.push(`Pipe ${n} friction factor (f${n}) must be greater than 0.`);
+        });
+
+        // Update dynamic problem statement immediately if valid numbers exist
+        stmtQ1Ls.textContent = Number.isFinite(Q1_Ls) ? `${fmt(Q1_Ls, 0)} L/s` : "— L/s";
+        stmtQ1m3s.textContent = Number.isFinite(Q1_Ls) ? `${fmt(Q1_Ls / 1000, 3)} m³/s` : "— m³/s";
+        stmtEA.textContent = Number.isFinite(EA) ? `${fmt(EA, 1)} m` : "— m";
+        stmtEB.textContent = Number.isFinite(EB) ? `${fmt(EB, 1)} m` : "— m";
+        stmtED.textContent = Number.isFinite(ED) ? `${fmt(ED, 1)} m` : "— m";
+        hintQ1.textContent = Number.isFinite(Q1_Ls) ? `= ${fmt(Q1_Ls / 1000, 3)} m³/s` : "= — m³/s";
+
+        if (errors.length > 0) {
+          setInvalid(errors);
+          return;
+        }
+
+        elError.classList.remove("visible");
+        elError.innerHTML = "";
+
+        const k = kMode === "exact" ? K_EXACT : K_TEXTBOOK;
+        const Q1 = Q1_Ls / 1000;
+
+        // Pipe resistance factors K_i = k * f_i * L_i / D_m^5
+        const K = pipes.map((p) => {
+          const Dm = p.D / 1000;
+          return (k * p.f * p.L) / Math.pow(Dm, 5);
+        });
+
+        const area = (D_mm) => (Math.PI * Math.pow(D_mm / 1000, 2)) / 4;
+
+        // Step 1: Pipe 1 (E -> A)
+        const hf1 = K[0] * Q1 * Q1;
+        const E_Ep = EA + hf1;
+
+        // Step 2: Pipe 2 (B <-> E)
+        const dH2 = EB - E_Ep;
+        const hf2 = Math.abs(dH2);
+        const Q2_toE = (dH2 >= 0 ? 1 : -1) * Math.sqrt(hf2 / K[1]);
+        const Q2_mag = Math.abs(Q2_toE);
+
+        // Step 3: Continuity at Junction E
+        const Q3_toE = Q1 - Q2_toE;
+        const Q3_mag = Math.abs(Q3_toE);
+        const hf3 = K[2] * Q3_mag * Q3_mag;
+        const E_Fp = E_Ep + (Q3_toE >= 0 ? 1 : -1) * hf3;
+
+        // Step 4: Pipe 5 (F <-> D)
+        const dH5 = E_Fp - ED;
+        const hf5 = Math.abs(dH5);
+        const Q5_fromF = (dH5 >= 0 ? 1 : -1) * Math.sqrt(hf5 / K[4]);
+        const Q5_mag = Math.abs(Q5_fromF);
+
+        // Step 5: Continuity at Junction F
+        const Q4_toF = Q3_toE + Q5_fromF;
+        const Q4_mag = Math.abs(Q4_toF);
+        const hf4 = K[3] * Q4_mag * Q4_mag;
+        const EC = E_Fp + (Q4_toF >= 0 ? 1 : -1) * hf4;
+
+        // Velocities
+        const V = [
+          Q1 / area(pipes[0].D),
+          Q2_mag / area(pipes[1].D),
+          Q3_mag / area(pipes[2].D),
+          Q4_mag / area(pipes[3].D),
+          Q5_mag / area(pipes[4].D)
+        ];
+
+        // Continuity residuals
+        const resE = Q3_toE + Q2_toE - Q1;
+        const resF = Q4_toF - Q3_toE - Q5_fromF;
+
+        // Live direction labels
+        const dir1 = "E → A";
+        const dir2 = Q2_toE >= 0 ? "B → E" : "E → B";
+        const dir3 = Q3_toE >= 0 ? "F → E" : "E → F";
+        const dir4 = Q4_toF >= 0 ? "C → F" : "F → C";
+        const dir5 = Q5_fromF >= 0 ? "F → D" : "D → F";
+
+        // Update sidebar hints
+        hintEB.textContent = Q2_toE >= 0 ? "Supplies E" : "Receives from E";
+        hintEB.className = "param-unit-hint " + (Q2_toE >= 0 ? "hint-supply" : "hint-receive");
+        hintED.textContent = Q5_fromF >= 0 ? "Receives from F" : "Supplies F";
+        hintED.className = "param-unit-hint " + (Q5_fromF >= 0 ? "hint-receive" : "hint-supply");
+
+        // Update key outputs grid
+        outEC.textContent = `${fmt(EC, 2)} m`;
+        outECSub.textContent = Q4_toF >= 0 ? "C supplies F" : "F supplies C";
+        outQ2.textContent = `${fmt(Q2_mag, 3)} m³/s`;
+        outQ2Sub.textContent = `${fmt(Q2_mag * 1000, 1)} L/s • ${dir2}`;
+        outQ3.textContent = `${fmt(Q3_mag, 3)} m³/s`;
+        outQ3Sub.textContent = `${fmt(Q3_mag * 1000, 1)} L/s • ${dir3}`;
+        outQ4.textContent = `${fmt(Q4_mag, 3)} m³/s`;
+        outQ4Sub.textContent = `${fmt(Q4_mag * 1000, 1)} L/s • ${dir4}`;
+        outQ5.textContent = `${fmt(Q5_mag, 3)} m³/s`;
+        outQ5Sub.textContent = `${fmt(Q5_mag * 1000, 1)} L/s • ${dir5}`;
+
+        // Status banner
+        elBanner.classList.remove("invalid");
+        elStatusText.textContent = `✓ Continuity Verification Passed: Junction E residual = ${fmt(Math.abs(resE), 4)} m³/s • Junction F residual = ${fmt(Math.abs(resF), 4)} m³/s`;
+        elStatusExtra.textContent = kMode === "exact" ? `k = 8/(π²g) = ${k.toFixed(5)}` : `k = 0.0826`;
+
+        // Caption below SVG
+        elFlowCaption.textContent = `Active Flow Directions: 1: ${dir1} • 2: ${dir2} • 3: ${dir3} • 4: ${dir4} • 5: ${dir5}`;
+
+        // Final Hero Box
+        finECHero.textContent = `${fmt(EC, 2)} m`;
+        finECSub.textContent = `Elev. F' = ${fmt(E_Fp, 2)} m • h_f4 = ${fmt(hf4, 2)} m`;
+        finQ4Title.innerHTML = Q4_toF >= 0
+          ? `Supply Flow from C / Pipe &#9315; (Q<sub>4</sub>)`
+          : `Inflow to C / Pipe &#9315; (Q<sub>4</sub>)`;
+        finQ4Hero.textContent = `${fmt(Q4_mag, 3)} m³/s`;
+        finQ4Sub.textContent = `${fmt(Q4_mag * 1000, 1)} L/s • ${dir4}`;
+        finQ4Pill.textContent = Q4_toF >= 0 ? "C supplies Junction F" : "Junction F supplies C";
+
+        // Summary Table Rows
+        const rowsData = [
+          { badge: "①", seg: "A – E", p: pipes[0], hf: hf1, v: V[0], q: Q1, dir: dir1, rev: false },
+          { badge: "②", seg: "B – E", p: pipes[1], hf: hf2, v: V[1], q: Q2_mag, dir: dir2, rev: Q2_toE < 0 },
+          { badge: "③", seg: "E – F", p: pipes[2], hf: hf3, v: V[2], q: Q3_mag, dir: dir3, rev: Q3_toE < 0 },
+          { badge: "④", seg: "C – F", p: pipes[3], hf: hf4, v: V[3], q: Q4_mag, dir: dir4, rev: Q4_toF < 0 },
+          { badge: "⑤", seg: "F – D", p: pipes[4], hf: hf5, v: V[4], q: Q5_mag, dir: dir5, rev: Q5_fromF < 0 }
+        ];
+
+        elTbody.innerHTML =
+          rowsData.map((r) => `
+            <tr>
+              <td><strong>${r.badge}</strong></td>
+              <td>${r.seg}</td>
+              <td class="val-cell">${fmt(r.p.L, 0)} m / ${fmt(r.p.D, 0)} mm / ${fmt(r.p.f, 3)}</td>
+              <td class="val-cell">${fmt(r.hf, 2)} m</td>
+              <td class="val-cell">${fmt(r.v, 2)} m/s</td>
+              <td class="val-cell">${fmt(r.q, 3)}</td>
+              <td class="val-cell">${fmt(r.q * 1000, 1)}</td>
+              <td><span class="dir-pill ${r.rev ? "reversed" : ""}">${r.dir}</span></td>
+            </tr>
+          `).join("") +
+          `
+            <tr class="main-row">
+              <td colspan="3">Hydraulic Grade Point E&prime; (Junction E)</td>
+              <td class="val-cell" colspan="5">Elev. E&prime; = ${fmt(E_Ep, 2)} m</td>
+            </tr>
+            <tr class="main-row">
+              <td colspan="3">Hydraulic Grade Point F&prime; (Junction F)</td>
+              <td class="val-cell" colspan="5">Elev. F&prime; = ${fmt(E_Fp, 2)} m</td>
+            </tr>
+            <tr class="main-row">
+              <td colspan="3">Water-Surface Elevation of Reservoir C</td>
+              <td class="val-cell" colspan="5">Elev. C = ${fmt(EC, 2)} m</td>
+            </tr>
+          `;
+
+        // 8-Step Solution
+        elSteps.innerHTML = `
+          <li class="step-card">
+            <div class="step-head"><span class="step-num">1</span><span class="step-title">Head Loss in Pipe &#9312; (A&ndash;E)</span></div>
+            <div class="step-formula">K<sub>1</sub> = k &middot; f<sub>1</sub> &middot; L<sub>1</sub> / D<sub>1</sub>&#x2075;, &nbsp;&nbsp; h<sub>f1</sub> = K<sub>1</sub> &middot; Q<sub>1</sub>&sup2;</div>
+            <div class="step-sub">K<sub>1</sub> = ${k.toFixed(5)} &times; ${fmt(pipes[0].f, 3)} &times; ${fmt(pipes[0].L, 0)} / (${fmt(pipes[0].D / 1000, 3)})&#x2075; = ${fmt(K[0], 2)} s&sup2;/m&#x2075; &nbsp;|&nbsp; h<sub>f1</sub> = ${fmt(K[0], 2)} &times; (${fmt(Q1, 3)})&sup2;</div>
+            <div class="step-result">h<sub>f1</sub> = ${fmt(hf1, 2)} m &nbsp;(Direction: E &rarr; A)</div>
+          </li>
+
+          <li class="step-card">
+            <div class="step-head"><span class="step-num">2</span><span class="step-title">Hydraulic Grade Elevation at Junction E (Elev. E&prime;)</span></div>
+            <div class="step-formula">Elev. E&prime; = Elev. A + h<sub>f1</sub></div>
+            <div class="step-sub">Elev. E&prime; = ${fmt(EA, 2)} m + ${fmt(hf1, 2)} m = ${fmt(E_Ep, 4)} m</div>
+            <div class="step-result">Elev. E&prime; = ${fmt(E_Ep, 2)} m</div>
+          </li>
+
+          <li class="step-card">
+            <div class="step-head"><span class="step-num">3</span><span class="step-title">Head Loss &amp; Flow in Pipe &#9313; (B&ndash;E)</span></div>
+            <div class="step-formula">h<sub>f2</sub> = |Elev. B &minus; Elev. E&prime;|, &nbsp;&nbsp; Q<sub>2</sub> = &radic;(h<sub>f2</sub> / K<sub>2</sub>)</div>
+            <div class="step-sub">Elev. B (${fmt(EB, 2)}) ${dH2 >= 0 ? "&ge;" : "&lt;"} Elev. E&prime; (${fmt(E_Ep, 2)}) &rArr; Flow ${dir2} &nbsp;|&nbsp; h<sub>f2</sub> = ${fmt(hf2, 2)} m &nbsp;|&nbsp; K<sub>2</sub> = ${fmt(K[1], 2)} s&sup2;/m&#x2075;</div>
+            <div class="step-result">Q<sub>2</sub> = ${fmt(Q2_mag, 3)} m&sup3;/s (${fmt(Q2_mag * 1000, 1)} L/s) &bull; ${dir2}</div>
+          </li>
+
+          <li class="step-card">
+            <div class="step-head"><span class="step-num">4</span><span class="step-title">Continuity at Junction E &mdash; Flow in Pipe &#9314; (Q<sub>3</sub>)</span></div>
+            <div class="step-formula">Q<sub>3&rarr;E</sub> = Q<sub>1</sub> &minus; Q<sub>2&rarr;E</sub> &nbsp;(&Sigma;Q<sub>in</sub> = &Sigma;Q<sub>out</sub>)</div>
+            <div class="step-sub">Q<sub>3&rarr;E</sub> = ${fmt(Q1, 3)} &minus; (${fmt(Q2_toE, 3)}) = ${fmt(Q3_toE, 4)} m&sup3;/s</div>
+            <div class="step-result">Q<sub>3</sub> = ${fmt(Q3_mag, 3)} m&sup3;/s (${fmt(Q3_mag * 1000, 1)} L/s) &bull; ${dir3}</div>
+          </li>
+
+          <li class="step-card">
+            <div class="step-head"><span class="step-num">5</span><span class="step-title">Head Loss in Pipe &#9314; &amp; HGL at Junction F (Elev. F&prime;)</span></div>
+            <div class="step-formula">h<sub>f3</sub> = K<sub>3</sub> &middot; Q<sub>3</sub>&sup2;, &nbsp;&nbsp; Elev. F&prime; = Elev. E&prime; ${Q3_toE >= 0 ? "+" : "&minus;"} h<sub>f3</sub></div>
+            <div class="step-sub">K<sub>3</sub> = ${fmt(K[2], 2)} s&sup2;/m&#x2075; &nbsp;|&nbsp; h<sub>f3</sub> = ${fmt(hf3, 2)} m &nbsp;|&nbsp; Elev. F&prime; = ${fmt(E_Ep, 2)} ${Q3_toE >= 0 ? "+" : "&minus;"} ${fmt(hf3, 2)}</div>
+            <div class="step-result">h<sub>f3</sub> = ${fmt(hf3, 2)} m &nbsp;&bull;&nbsp; Elev. F&prime; = ${fmt(E_Fp, 2)} m</div>
+          </li>
+
+          <li class="step-card">
+            <div class="step-head"><span class="step-num">6</span><span class="step-title">Head Loss &amp; Flow in Pipe &#9316; (F&ndash;D)</span></div>
+            <div class="step-formula">h<sub>f5</sub> = |Elev. F&prime; &minus; Elev. D|, &nbsp;&nbsp; Q<sub>5</sub> = &radic;(h<sub>f5</sub> / K<sub>5</sub>)</div>
+            <div class="step-sub">Elev. F&prime; (${fmt(E_Fp, 2)}) ${dH5 >= 0 ? "&ge;" : "&lt;"} Elev. D (${fmt(ED, 2)}) &rArr; Flow ${dir5} &nbsp;|&nbsp; h<sub>f5</sub> = ${fmt(hf5, 2)} m &nbsp;|&nbsp; K<sub>5</sub> = ${fmt(K[4], 2)} s&sup2;/m&#x2075;</div>
+            <div class="step-result">Q<sub>5</sub> = ${fmt(Q5_mag, 3)} m&sup3;/s (${fmt(Q5_mag * 1000, 1)} L/s) &bull; ${dir5}</div>
+          </li>
+
+          <li class="step-card">
+            <div class="step-head"><span class="step-num">7</span><span class="step-title">Continuity at Junction F &mdash; Flow in Pipe &#9315; (Q<sub>4</sub>)</span></div>
+            <div class="step-formula">Q<sub>4&rarr;F</sub> = Q<sub>3&rarr;E</sub> + Q<sub>5(F&rarr;D)</sub> &nbsp;(&Sigma;Q<sub>in</sub> = &Sigma;Q<sub>out</sub>)</div>
+            <div class="step-sub">Q<sub>4&rarr;F</sub> = (${fmt(Q3_toE, 3)}) + (${fmt(Q5_fromF, 3)}) = ${fmt(Q4_toF, 4)} m&sup3;/s</div>
+            <div class="step-result">Q<sub>4</sub> = ${fmt(Q4_mag, 3)} m&sup3;/s (${fmt(Q4_mag * 1000, 1)} L/s) &bull; ${dir4}</div>
+          </li>
+
+          <li class="step-card final-step">
+            <div class="step-head"><span class="step-num">8</span><span class="step-title">Head Loss in Pipe &#9315; &amp; Elevation of Reservoir C (Elev. C)</span></div>
+            <div class="step-formula">h<sub>f4</sub> = K<sub>4</sub> &middot; Q<sub>4</sub>&sup2;, &nbsp;&nbsp; Elev. C = Elev. F&prime; ${Q4_toF >= 0 ? "+" : "&minus;"} h<sub>f4</sub></div>
+            <div class="step-sub">K<sub>4</sub> = ${fmt(K[3], 2)} s&sup2;/m&#x2075; &nbsp;|&nbsp; h<sub>f4</sub> = ${fmt(hf4, 2)} m &nbsp;|&nbsp; Elev. C = ${fmt(E_Fp, 2)} ${Q4_toF >= 0 ? "+" : "&minus;"} ${fmt(hf4, 2)}</div>
+            <div class="step-result">Elev. C = ${fmt(EC, 2)} m</div>
+          </li>
+        `;
+
+        renderSVG({
+          valid: true,
+          EA, EB, EC, ED, E_Ep, E_Fp,
+          hf1, hf2, hf3, hf4, hf5,
+          Q1, Q2_toE, Q3_toE, Q4_toF, Q5_fromF,
+          Q2_mag, Q3_mag, Q4_mag, Q5_mag,
+          pipes
+        });
+      }
+
+      // Bind sliders <-> numeric inputs
+      function bindPair(numEl, sliderEl) {
+        const updateFromNum = () => {
+          syncSlider(sliderEl, parseNum(numEl));
+          solveP30();
+        };
+        const updateFromSlider = () => {
+          numEl.value = sliderEl.value;
+          solveP30();
+        };
+        numEl.addEventListener("input", updateFromNum);
+        numEl.addEventListener("change", updateFromNum);
+        sliderEl.addEventListener("input", updateFromSlider);
+        sliderEl.addEventListener("change", updateFromSlider);
+      }
+
+      bindPair(elQ1, slQ1);
+      bindPair(elEA, slEA);
+      bindPair(elEB, slEB);
+      bindPair(elED, slED);
+
+      pipeInputs.forEach((p) => {
+        [p.L, p.D, p.f].forEach((input) => {
+          input.addEventListener("input", solveP30);
+          input.addEventListener("change", solveP30);
+        });
+      });
+
+      // k-mode preset toggle
+      function setKMode(mode) {
+        kMode = mode;
+        btnKTextbook.classList.toggle("active", mode === "textbook");
+        btnKExact.classList.toggle("active", mode === "exact");
+        solveP30();
+      }
+      btnKTextbook.addEventListener("click", () => setKMode("textbook"));
+      btnKExact.addEventListener("click", () => setKMode("exact"));
+
+      // Scenario preset buttons
+      document.querySelectorAll(".scenario-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          elQ1.value = btn.dataset.q1; syncSlider(slQ1, Number(btn.dataset.q1));
+          elEA.value = btn.dataset.ea; syncSlider(slEA, Number(btn.dataset.ea));
+          elEB.value = btn.dataset.eb; syncSlider(slEB, Number(btn.dataset.eb));
+          elED.value = btn.dataset.ed; syncSlider(slED, Number(btn.dataset.ed));
+          solveP30();
+        });
+      });
+
+      // Reset button
+      elReset.addEventListener("click", () => {
+        elQ1.value = DEFAULTS.Q1_Ls; syncSlider(slQ1, DEFAULTS.Q1_Ls);
+        elEA.value = DEFAULTS.EA; syncSlider(slEA, DEFAULTS.EA);
+        elEB.value = DEFAULTS.EB; syncSlider(slEB, DEFAULTS.EB);
+        elED.value = DEFAULTS.ED; syncSlider(slED, DEFAULTS.ED);
+        DEFAULTS.pipes.forEach((dp, i) => {
+          pipeInputs[i].L.value = dp.L;
+          pipeInputs[i].D.value = dp.D;
+          pipeInputs[i].f.value = dp.f.toFixed(3);
+        });
+        setKMode(DEFAULTS.kMode);
+      });
+
+      window.solveP30 = solveP30;
+      solveP30();
+    })();
+  </script>
+</body>
+</html>
