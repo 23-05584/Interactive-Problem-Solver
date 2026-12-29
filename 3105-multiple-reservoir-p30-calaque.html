@@ -1,4 +1,68 @@
 <html lang="en">
+  <style>
+  .ce-nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    width: 100%;
+    box-sizing: border-box;
+    background: #0f2942;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 10px 16px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .ce-nav-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .ce-nav-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .ce-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: background 0.16s ease, transform 0.16s ease;
+  }
+  .ce-nav-btn:hover {
+    background: #1a5f9c;
+    transform: translateY(-1px);
+  }
+  .ce-nav-btn.ce-home {
+    background: #0ea5e9;
+    border-color: #38bdf8;
+    color: #082f49;
+  }
+  .ce-nav-btn.ce-home:hover {
+    background: #38bdf8;
+  }
+  .ce-nav-btn.ce-disabled {
+    opacity: 0.45;
+    pointer-events: none;
+  }
+  .ce-nav-label {
+    color: #cbd5e1;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+</style>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
