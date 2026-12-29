@@ -330,6 +330,7 @@
       flex-direction: column;
       justify-content: space-between;
       position: relative;
+      cursor: pointer;
     }
 
     .problem-card::before {
@@ -341,6 +342,7 @@
       width: 4px;
       background: var(--primary);
       border-radius: 10px 0 0 10px;
+      pointer-events: none;
     }
 
     .problem-card:hover {
@@ -366,16 +368,32 @@
       border-radius: 4px;
       border: 1px solid var(--accent-border);
       text-transform: uppercase;
+      flex-shrink: 0;
     }
 
     .p-title {
       font-size: 1.15rem;
       font-weight: 800;
       color: var(--charcoal);
-      text-decoration: none;
+      margin: 0;
     }
 
-    .p-title:hover {
+    .p-title a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    /* Stretches title link across the whole card */
+    .p-title a::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .problem-card:hover .p-title a,
+    .p-title a:hover {
       color: var(--primary);
     }
 
@@ -420,6 +438,8 @@
     }
 
     .p-btn {
+      position: relative;
+      z-index: 2;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -433,7 +453,8 @@
       transition: background 0.15s;
     }
 
-    .p-btn:hover {
+    .p-btn:hover,
+    .problem-card:hover .p-btn {
       background: var(--primary);
     }
 
@@ -477,7 +498,7 @@
     <!-- Hero / Repository Summary -->
     <section class="hero-banner">
       <div class="hero-text">
-        <h1>Hydraulics Interactive Solvers & Student Repository</h1>
+        <h1>Hydraulics Interactive Solvers &amp; Student Repository</h1>
         <p>An interactive, verified suite of single-file solvers exploring closed rotating vessels, fluid manometers, and multi-reservoir branching pipe networks under Darcy-Weisbach conditions.</p>
       </div>
       <div class="hero-meta">
@@ -534,18 +555,23 @@
             <span>Root / hydraulics-interactive-problems /</span>
           </div>
 
+          <!-- Note: If the 3 problem files are in the same root folder as index.html, remove "hydraulics-interactive-problems/" from each href below. -->
           <div class="problem-grid">
             <!-- Problem 28 -->
             <article class="problem-card">
               <div>
                 <div class="p-head">
-                  <h3 class="p-title">Problem 28: Ultimate Heights in a U-Tube</h3>
+                  <h3 class="p-title">
+                    <a href="hydraulics-interactive-problems/3105-principles-of-hydraulics-p28-calaque.html">
+                      Problem 28: Ultimate Heights in a U-Tube
+                    </a>
+                  </h3>
                   <span class="p-badge">Problem 28</span>
                 </div>
                 <p class="p-desc">Determines the ultimate fluid heights h<sub>L</sub> and h<sub>R</sub> in a 10 mm U-tube after pouring 12 mL of water over an initial 120 mm mercury column using volume conservation and hydrostatic equilibrium.</p>
                 <div class="p-tags">
                   <span class="p-tag">Manometers</span>
-                  <span class="p-tag">Mercury & Water</span>
+                  <span class="p-tag">Mercury &amp; Water</span>
                   <span class="p-tag">Fluid Equilibrium</span>
                   <span class="p-tag">SI Units</span>
                 </div>
@@ -555,7 +581,7 @@
                   <span style="display:inline-block; width:8px; height:8px; background:#15803d; border-radius:50%;"></span>
                   Interactive &bull; Live
                 </span>
-                <a href="3105-principles-of-hydraulics-p28-calaque.html" class="p-btn">
+                <a href="hydraulics-interactive-problems/3105-principles-of-hydraulics-p28-calaque.html" class="p-btn">
                   Launch Problem 28 &rarr;
                 </a>
               </div>
@@ -565,7 +591,11 @@
             <article class="problem-card">
               <div>
                 <div class="p-head">
-                  <h3 class="p-title">Problem 29: Rotating Closed Cylinder</h3>
+                  <h3 class="p-title">
+                    <a href="hydraulics-interactive-problems/3105-rotating-vessels-p29-calaque.html">
+                      Problem 29: Rotating Closed Cylinder
+                    </a>
+                  </h3>
                   <span class="p-badge">Problem 29</span>
                 </div>
                 <p class="p-desc">Calculates the required angular speed (&omega; and RPM) and total lateral side pressure force on a 1.90 m diameter, 2.75 m tall closed oil cylinder (CE Board November 1993).</p>
@@ -581,7 +611,7 @@
                   <span style="display:inline-block; width:8px; height:8px; background:#15803d; border-radius:50%;"></span>
                   Interactive &bull; Live
                 </span>
-                <a href="3105-rotating-vessels-p29-calaque.html" class="p-btn">
+                <a href="hydraulics-interactive-problems/3105-rotating-vessels-p29-calaque.html" class="p-btn">
                   Launch Problem 29 &rarr;
                 </a>
               </div>
@@ -591,7 +621,11 @@
             <article class="problem-card">
               <div>
                 <div class="p-head">
-                  <h3 class="p-title">Problem 30: Multi-Reservoir Pipe Network</h3>
+                  <h3 class="p-title">
+                    <a href="hydraulics-interactive-problems/3105-multiple-reservoir-p30-calaque.html">
+                      Problem 30: Multi-Reservoir Pipe Network
+                    </a>
+                  </h3>
                   <span class="p-badge">Problem 30</span>
                 </div>
                 <p class="p-desc">Solves the flow in each of 5 pipes and water-surface elevation of Reservoir C in a branching four-reservoir network using Darcy-Weisbach head loss and junction continuity balance (Problem 7-64).</p>
@@ -607,7 +641,7 @@
                   <span style="display:inline-block; width:8px; height:8px; background:#15803d; border-radius:50%;"></span>
                   Interactive &bull; Live
                 </span>
-                <a href="3105-multiple-reservoir-p30-calaque.html" class="p-btn">
+                <a href="hydraulics-interactive-problems/3105-multiple-reservoir-p30-calaque.html" class="p-btn">
                   Launch Problem 30 &rarr;
                 </a>
               </div>
